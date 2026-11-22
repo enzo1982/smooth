@@ -10,7 +10,8 @@
 
 #include <Cocoa/Cocoa.h>
 
-#include <smooth/gui/widgets/multi/menu/menubar_cocoa.h>
+#include "menubar_cocoa.h"
+
 #include <smooth/gui/widgets/multi/menu/popupmenu.h>
 #include <smooth/gui/widgets/basic/checkbox.h>
 #include <smooth/gui/widgets/basic/optionbox.h>

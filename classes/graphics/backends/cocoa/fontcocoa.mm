@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/cocoa/fontcocoa.h>
+#include "fontcocoa.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/init.h>
 

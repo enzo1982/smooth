@@ -8,9 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/direct2d/backenddirect2d.h>
-#include <smooth/backends/win32/backendwin32.h>
-#include <smooth/backends/platform.h>
+#include "backenddirect2d.h"
+
+#include "../win32/backendwin32.h"
+#include "../platform.h"
 
 /* Direct2D, DirectWrite and Direct3D 11 are loaded at runtime.
  */

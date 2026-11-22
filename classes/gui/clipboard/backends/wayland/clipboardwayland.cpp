@@ -8,9 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/clipboard/backends/wayland/clipboardwayland.h>
-#include <smooth/backends/platform.h>
-#include <smooth/gui/window/backends/wayland/windowwayland.h>
+#include "clipboardwayland.h"
+
+#include "../../../../backends/platform.h"
+#include "../../../window/backends/wayland/windowwayland.h"
 
 S::GUI::ClipboardBackend *CreateClipboardWayland(S::GUI::Window *window)
 {

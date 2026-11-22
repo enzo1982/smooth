@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/wayland/bitmapwayland.h>
-#include <smooth/backends/platform.h>
+#include "bitmapwayland.h"
+
+#include "../../../backends/platform.h"
 
 #include <string.h>
 

@@ -8,12 +8,13 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "pci.h"
+#include "png.h"
+#include "jpeg.h"
+#include "webp.h"
+#include "icon.h"
+
 #include <smooth/graphics/imageloader/imageloader.h>
-#include <smooth/graphics/imageloader/pci.h>
-#include <smooth/graphics/imageloader/png.h>
-#include <smooth/graphics/imageloader/jpeg.h>
-#include <smooth/graphics/imageloader/webp.h>
-#include <smooth/graphics/imageloader/icon.h>
 #include <smooth/gui/application/application.h>
 #include <smooth/io/instream.h>
 

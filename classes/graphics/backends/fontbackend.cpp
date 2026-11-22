@@ -8,14 +8,15 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/fontbackend.h>
+#include "fontbackend.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/misc/math.h>
 #include <smooth/foreach.h>
 #include <smooth/init.h>
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/graphics/backends/gdi/fontgdi.h>
+	#include "gdi/fontgdi.h"
 #endif
 
 /* Cache computed text extents as this is very slow on Haiku.

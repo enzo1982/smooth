@@ -8,10 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/threads/backends/mutexbackend.h>
+#include "mutexbackend.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/threads/backends/win32/mutexwin32.h>
+	#include "win32/mutexwin32.h"
 #endif
 
 S::Threads::MutexBackend *CreateMutexBackend(S::Void *iMutex)

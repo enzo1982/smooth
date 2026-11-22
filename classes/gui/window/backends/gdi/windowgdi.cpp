@@ -8,8 +8,12 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/window/backends/gdi/windowgdi.h>
-#include <smooth/gui/window/backends/gdi/droptarget.h>
+#include "windowgdi.h"
+#include "droptarget.h"
+
+#include "../../../../backends/win32/backendwin32.h"
+#include "../../../../graphics/backends/gdiplus/bitmapgdiplus.h"
+
 #include <smooth/gui/window/window.h>
 #include <smooth/gui/widgets/special/cursor.h>
 #include <smooth/gui/application/application.h>
@@ -19,8 +23,6 @@
 #include <smooth/system/screen.h>
 #include <smooth/threads/thread.h>
 #include <smooth/foreach.h>
-#include <smooth/backends/win32/backendwin32.h>
-#include <smooth/graphics/backends/gdiplus/bitmapgdiplus.h>
 
 #if !defined SM_CXPADDEDBORDER
 #	define SM_CXPADDEDBORDER 92

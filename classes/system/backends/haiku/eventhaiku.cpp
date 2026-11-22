@@ -8,11 +8,13 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "eventhaiku.h"
+
+#include "../../../gui/window/backends/haiku/windowhaiku.h"
+
 #include <smooth/system/event.h>
 #include <smooth/system/system.h>
 #include <smooth/system/timer.h>
-#include <smooth/system/backends/haiku/eventhaiku.h>
-#include <smooth/gui/window/backends/haiku/windowhaiku.h>
 #include <smooth/templates/nonblocking.h>
 #include <smooth/foreach.h>
 #include <smooth/init.h>

@@ -9,7 +9,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <smooth/system/timer.h>
-#include <smooth/system/backends/win32/timerwin32.h>
+
+#include "timerwin32.h"
 
 S::System::TimerBackend *CreateTimerWin32(S::System::Timer *timer)
 {

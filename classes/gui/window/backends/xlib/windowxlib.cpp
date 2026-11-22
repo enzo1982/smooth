@@ -8,8 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/window/backends/xlib/windowxlib.h>
-#include <smooth/backends/platform.h>
+#include "windowxlib.h"
+
+#include "../../../../backends/platform.h"
+#include "../../../../backends/xlib/backendxlib.h"
+
 #include <smooth/gui/window/window.h>
 #include <smooth/gui/widgets/special/cursor.h>
 #include <smooth/gui/application/application.h>
@@ -20,7 +23,6 @@
 #include <smooth/system/system.h>
 #include <smooth/foreach.h>
 #include <smooth/init.h>
-#include <smooth/backends/xlib/backendxlib.h>
 
 #include <stdio.h>
 #include <stdlib.h>

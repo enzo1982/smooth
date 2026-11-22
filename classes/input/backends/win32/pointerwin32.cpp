@@ -8,7 +8,7 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/input/backends/win32/pointerwin32.h>
+#include "pointerwin32.h"
 
 S::Input::PointerBackend *CreatePointerWin32()
 {

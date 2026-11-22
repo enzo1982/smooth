@@ -8,9 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/input/backends/wayland/pointerwayland.h>
-#include <smooth/backends/platform.h>
-#include <smooth/gui/window/backends/wayland/windowwayland.h>
+#include "pointerwayland.h"
+
+#include "../../../backends/platform.h"
+#include "../../../gui/window/backends/wayland/windowwayland.h"
 
 S::Input::PointerBackend *CreatePointerWayland()
 {

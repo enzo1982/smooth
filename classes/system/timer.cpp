@@ -9,7 +9,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <smooth/system/timer.h>
-#include <smooth/system/backends/timerbackend.h>
+
+#include "backends/timerbackend.h"
 
 const S::Short	 S::System::Timer::classID = S::Object::RequestClassID();
 

@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/input/backends/haiku/pointerhaiku.h>
-#include <smooth/backends/haiku/backendhaiku.h>
+#include "pointerhaiku.h"
+
+#include "../../../backends/haiku/backendhaiku.h"
 
 S::Input::PointerBackend *CreatePointerHaiku()
 {

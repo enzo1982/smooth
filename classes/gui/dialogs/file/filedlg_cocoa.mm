@@ -10,9 +10,10 @@
 
 #import <Cocoa/Cocoa.h>
 
+#include "../../../backends/cocoa/backendcocoa.h"
+
 #include <smooth/gui/dialogs/filedlg.h>
 #include <smooth/gui/window/window.h>
-#include <smooth/backends/cocoa/backendcocoa.h>
 #include <smooth/foreach.h>
 
 using namespace smooth;

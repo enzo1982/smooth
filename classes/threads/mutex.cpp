@@ -11,7 +11,8 @@
 #include <smooth/misc/string.h>
 #include <smooth/threads/mutex.h>
 #include <smooth/threads/thread.h>
-#include <smooth/threads/backends/mutexbackend.h>
+
+#include "backends/mutexbackend.h"
 
 S::Threads::Mutex::Mutex(Void *iMutex)
 {

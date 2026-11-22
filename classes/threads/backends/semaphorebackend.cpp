@@ -8,10 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/threads/backends/semaphorebackend.h>
+#include "semaphorebackend.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/threads/backends/win32/semaphorewin32.h>
+	#include "win32/semaphorewin32.h"
 #endif
 
 S::Threads::SemaphoreBackend *CreateSemaphoreBackend(S::Int iValue, S::Void *iSemaphore)

@@ -15,11 +15,11 @@
 #include <smooth/misc/math.h>
 
 #ifdef __APPLE__
-#	include <smooth/gui/widgets/multi/menu/menubar_cocoa.h>
+#	include "menubar_cocoa.h"
 #endif
 
 #ifdef __WIN32__
-#	include <smooth/backends/win32/backendwin32.h>
+#	include "../../../../backends/win32/backendwin32.h"
 #endif
 
 const S::Short	 S::GUI::Menubar::classID = S::Object::RequestClassID();

@@ -10,8 +10,10 @@
 
 #include <gdk/gdk.h>
 
-#include <smooth/graphics/backends/cairo/surfacecairoxlib.h>
-#include <smooth/backends/platform.h>
+#include "surfacecairoxlib.h"
+
+#include "../../../backends/platform.h"
+
 #include <smooth/gui/application/application.h>
 #include <smooth/system/dynamicloader.h>
 #include <smooth/files/file.h>
@@ -22,8 +24,8 @@ using namespace X11;
 
 #include <cairo/cairo-xlib.h>
 
-#include <smooth/backends/xlib/backendxlib.h>
-#include <smooth/backends/freedesktop/desktopsettings.h>
+#include "../../../backends/xlib/backendxlib.h"
+#include "../../../backends/freedesktop/desktopsettings.h"
 
 #include <unistd.h>
 #include <stdio.h>

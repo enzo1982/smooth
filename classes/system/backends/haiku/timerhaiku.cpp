@@ -8,10 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "timerhaiku.h"
+#include "eventhaiku.h"
+
 #include <smooth/system/timer.h>
 #include <smooth/system/event.h>
-#include <smooth/system/backends/haiku/timerhaiku.h>
-#include <smooth/system/backends/haiku/eventhaiku.h>
 #include <smooth/init.h>
 
 S::Int	 addTimerHaikuInitTmp = S::AddInitFunction(&S::System::TimerHaiku::Initialize);

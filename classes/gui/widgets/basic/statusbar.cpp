@@ -13,7 +13,7 @@
 #include <smooth/graphics/surface.h>
 
 #ifdef __APPLE__
-#	include <smooth/backends/cocoa/backendcocoa.h>
+#	include "../../../backends/cocoa/backendcocoa.h"
 #endif
 
 const S::Short	 S::GUI::Statusbar::classID = S::Object::RequestClassID();

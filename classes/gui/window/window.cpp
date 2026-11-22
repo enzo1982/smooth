@@ -8,8 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "backends/windowbackend.h"
+
+#include "../../graphics/modifiers/righttoleft.h"
+
 #include <smooth/gui/window/window.h>
-#include <smooth/gui/window/backends/windowbackend.h>
 #include <smooth/gui/application/application.h>
 #include <smooth/gui/widgets/basic/titlebar.h>
 #include <smooth/gui/widgets/basic/statusbar.h>
@@ -17,7 +20,6 @@
 #include <smooth/gui/window/toolwindow.h>
 #include <smooth/graphics/color.h>
 #include <smooth/graphics/surface.h>
-#include <smooth/graphics/modifiers/righttoleft.h>
 #include <smooth/graphics/imageloader/imageloader.h>
 #include <smooth/input/pointer.h>
 #include <smooth/misc/math.h>
@@ -28,7 +30,7 @@
 #include <smooth/resources.h>
 
 #ifdef __WIN32__
-#	include <smooth/backends/win32/backendwin32.h>
+#	include "../../backends/win32/backendwin32.h"
 
 #	undef GetObject
 

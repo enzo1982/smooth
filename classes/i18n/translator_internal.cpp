@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/i18n/translator_internal.h>
+#include "translator_internal.h"
+
 #include <smooth/i18n/language.h>
 
 #include <smooth/foreach.h>

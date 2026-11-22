@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "backends/threadbackend.h"
+
 #include <smooth/threads/thread.h>
-#include <smooth/threads/backends/threadbackend.h>
 #include <smooth/templates/threadlocal.h>
 #include <smooth/init.h>
 

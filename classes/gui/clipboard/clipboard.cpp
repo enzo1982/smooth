@@ -9,7 +9,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <smooth/gui/clipboard/clipboard.h>
-#include <smooth/gui/clipboard/backends/clipboardbackend.h>
+
+#include "backends/clipboardbackend.h"
 
 S::GUI::Clipboard::Clipboard(Window *window)
 {

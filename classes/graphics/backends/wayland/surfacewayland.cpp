@@ -8,11 +8,13 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/wayland/surfacewayland.h>
-#include <smooth/backends/platform.h>
+#include "surfacewayland.h"
+
+#include "../../../backends/platform.h"
+#include "../../../gui/window/backends/wayland/windowwayland.h"
+#include "../../../backends/wayland/backendwayland.h"
+
 #include <smooth/gui/application/application.h>
-#include <smooth/gui/window/backends/wayland/windowwayland.h>
-#include <smooth/backends/wayland/backendwayland.h>
 #include <smooth/misc/math.h>
 
 S::GUI::SurfaceBackend *CreateSurfaceWayland(S::Void *iSurface, const S::GUI::Size &maxSize)

@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/clipboard/backends/haiku/clipboardhaiku.h>
+#include "clipboardhaiku.h"
+
 #include <smooth/gui/window/window.h>
 
 #include <Clipboard.h>

@@ -8,12 +8,13 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/bitmapbackend.h>
+#include "bitmapbackend.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/graphics/color.h>
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/graphics/backends/gdi/bitmapgdi.h>
+	#include "gdi/bitmapgdi.h"
 #endif
 
 S::GUI::BitmapBackend *CreateBitmapBackend_pV(S::Void *iBitmap)

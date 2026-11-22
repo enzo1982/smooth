@@ -20,7 +20,7 @@
 #include <smooth/version.h>
 
 #ifdef __WIN32__
-#	include <smooth/backends/win32/backendwin32.h>
+#	include "../backends/win32/backendwin32.h"
 
 #	include <time.h>
 #	include <shlobj.h>

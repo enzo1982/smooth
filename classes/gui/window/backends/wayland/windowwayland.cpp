@@ -8,8 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/window/backends/wayland/windowwayland.h>
-#include <smooth/backends/platform.h>
+#include "windowwayland.h"
+
+#include "../../../../backends/platform.h"
+#include "../../../../backends/wayland/backendwayland.h"
+
 #include <smooth/gui/window/window.h>
 #include <smooth/gui/widgets/special/cursor.h>
 #include <smooth/gui/widgets/basic/editbox.h>
@@ -20,7 +23,6 @@
 #include <smooth/misc/encoding/urlencode.h>
 #include <smooth/foreach.h>
 #include <smooth/init.h>
-#include <smooth/backends/wayland/backendwayland.h>
 
 #include <xdg-shell-client-protocol.h>
 #include <primary-selection-unstable-v1-client-protocol.h>

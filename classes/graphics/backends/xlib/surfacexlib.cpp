@@ -8,11 +8,13 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/xlib/surfacexlib.h>
-#include <smooth/backends/platform.h>
+#include "surfacexlib.h"
+
+#include "../../../backends/platform.h"
+#include "../../../backends/xlib/backendxlib.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/graphics/bitmap.h>
-#include <smooth/backends/xlib/backendxlib.h>
 #include <smooth/graphics/color.h>
 #include <smooth/gui/application/application.h>
 #include <smooth/files/file.h>

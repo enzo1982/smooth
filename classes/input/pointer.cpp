@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "backends/pointerbackend.h"
+
 #include <smooth/input/pointer.h>
-#include <smooth/input/backends/pointerbackend.h>
 #include <smooth/init.h>
 
 S::Int	 addPointerInitTmp = S::AddInitFunction(&S::Input::Pointer::Initialize);

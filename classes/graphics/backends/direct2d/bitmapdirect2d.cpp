@@ -8,9 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/direct2d/bitmapdirect2d.h>
+#include "bitmapdirect2d.h"
+
+#include "../../../backends/platform.h"
+
 #include <smooth/graphics/bitmap.h>
-#include <smooth/backends/platform.h>
 
 S::GUI::BitmapBackend *CreateBitmapDirect2D_pV(S::Void *iBitmap)
 {

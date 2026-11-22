@@ -8,8 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/imageloader/icon.h>
-#include <smooth/backends/win32/backendwin32.h>
+#include "icon.h"
+
+#include "../../backends/win32/backendwin32.h"
+
 #include <smooth/init.win32.h>
 
 S::GUI::ImageLoaderIcon::ImageLoaderIcon(const String &iFileName) : ImageLoader(iFileName)

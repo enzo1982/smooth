@@ -11,7 +11,8 @@
 #include <smooth/gui/dialogs/dirdlg.h>
 #include <smooth/gui/window/window.h>
 #include <smooth/files/directory.h>
-#include <smooth/backends/win32/backendwin32.h>
+
+#include "../../../backends/win32/backendwin32.h"
 
 #include <wtypes.h>
 #include <shlobj.h>

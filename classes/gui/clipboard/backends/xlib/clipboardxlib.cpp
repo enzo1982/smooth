@@ -8,10 +8,12 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/clipboard/backends/xlib/clipboardxlib.h>
-#include <smooth/backends/platform.h>
-#include <smooth/gui/window/backends/xlib/windowxlib.h>
-#include <smooth/backends/xlib/backendxlib.h>
+#include "clipboardxlib.h"
+
+#include "../../../../backends/platform.h"
+#include "../../../window/backends/xlib/windowxlib.h"
+#include "../../../../backends/xlib/backendxlib.h"
+
 #include <smooth/gui/window/window.h>
 
 using namespace X11;

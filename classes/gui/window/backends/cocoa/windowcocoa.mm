@@ -8,8 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/window/backends/cocoa/windowcocoa.h>
-#include <smooth/graphics/backends/cocoa/fontcocoa.h>
+#include "windowcocoa.h"
+
+#include "../../../../graphics/backends/cocoa/fontcocoa.h"
+
 #include <smooth/gui/window/window.h>
 #include <smooth/gui/widgets/special/cursor.h>
 #include <smooth/gui/application/application.h>

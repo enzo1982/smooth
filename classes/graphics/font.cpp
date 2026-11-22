@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "backends/fontbackend.h"
+
 #include <smooth/graphics/font.h>
-#include <smooth/graphics/backends/fontbackend.h>
 #include <smooth/misc/math.h>
 
 S::String	 S::GUI::Font::Default		= "default";

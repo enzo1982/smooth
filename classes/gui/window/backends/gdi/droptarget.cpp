@@ -8,9 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/window/backends/gdi/droptarget.h>
-#include <smooth/gui/window/backends/gdi/windowgdi.h>
-#include <smooth/backends/win32/backendwin32.h>
+#include "droptarget.h"
+#include "windowgdi.h"
+
+#include "../../../../backends/win32/backendwin32.h"
 
 const CLIPFORMAT	 smooth::GUI::DropTarget::CF_SHELLIDLIST = RegisterClipboardFormat(CFSTR_SHELLIDLIST);
 

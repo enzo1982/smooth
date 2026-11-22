@@ -9,7 +9,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <smooth/gui/dialogs/tipodaydlg.h>
-#include <smooth/gui/dialogs/icons/light.h>
+
+#include "icons/light.h"
 
 #include <smooth/gui/application/application.h>
 

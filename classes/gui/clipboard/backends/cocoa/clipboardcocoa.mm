@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/clipboard/backends/cocoa/clipboardcocoa.h>
+#include "clipboardcocoa.h"
+
 #include <smooth/gui/window/window.h>
 
 S::GUI::ClipboardBackend *CreateClipboardCocoa(S::GUI::Window *window)

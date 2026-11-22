@@ -8,13 +8,16 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "../../../backends/platform.h"
+
+#include "eventxlib.h"
+
+#include "../../../gui/window/backends/xlib/windowxlib.h"
+#include "../../../backends/xlib/backendxlib.h"
+
 #include <smooth/system/event.h>
-#include <smooth/backends/platform.h>
 #include <smooth/system/system.h>
 #include <smooth/threads/thread.h>
-#include <smooth/system/backends/xlib/eventxlib.h>
-#include <smooth/gui/window/backends/xlib/windowxlib.h>
-#include <smooth/backends/xlib/backendxlib.h>
 
 using namespace X11;
 

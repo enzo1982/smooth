@@ -10,7 +10,8 @@
 
 #include <smooth/system/event.h>
 #include <smooth/system/system.h>
-#include <smooth/system/backends/win32/eventwin32.h>
+
+#include "eventwin32.h"
 
 S::System::EventBackend *CreateEventWin32()
 {

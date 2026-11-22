@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/system/backends/cocoa/timercocoa.h>
+#include "timercocoa.h"
+
 #include <smooth/system/timer.h>
 
 S::System::TimerBackend *CreateTimerCocoa(S::System::Timer *timer)

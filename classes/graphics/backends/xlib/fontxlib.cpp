@@ -8,8 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/xlib/fontxlib.h>
-#include <smooth/backends/platform.h>
+#include "fontxlib.h"
+
+#include "../../../backends/platform.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/files/file.h>
 #include <smooth/foreach.h>
@@ -19,8 +21,8 @@
 
 using namespace X11;
 
-#include <smooth/backends/xlib/backendxlib.h>
-#include <smooth/backends/freedesktop/desktopsettings.h>
+#include "../../../backends/xlib/backendxlib.h"
+#include "../../../backends/freedesktop/desktopsettings.h"
 
 S::GUI::FontBackend *CreateFontXLib(const S::String &iFontName, S::Short iFontSize, S::Short iFontWeight, S::Short iFontStyle, const S::GUI::Color &iFontColor)
 {

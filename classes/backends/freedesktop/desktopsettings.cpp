@@ -10,7 +10,8 @@
 
 #include <gtk/gtk.h>
 
-#include <smooth/backends/freedesktop/desktopsettings.h>
+#include "desktopsettings.h"
+
 #include <smooth/files/file.h>
 #include <smooth/io/instream.h>
 #include <smooth/system/system.h>

@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "backends/eventbackend.h"
+
 #include <smooth/system/event.h>
-#include <smooth/system/backends/eventbackend.h>
 #include <smooth/gui/application/application.h>
 
 S::Callback0<S::Int>	 S::System::EventProcessor::allowTimerInterrupts;

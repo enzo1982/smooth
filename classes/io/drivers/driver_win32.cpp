@@ -14,7 +14,8 @@
 #include <smooth/io/outstream.h>
 
 #include <smooth/files/directory.h>
-#include <smooth/backends/win32/backendwin32.h>
+
+#include "../../backends/win32/backendwin32.h"
 
 S::IO::DriverWin32::DriverWin32(const String &file, Int mode) : Driver()
 {

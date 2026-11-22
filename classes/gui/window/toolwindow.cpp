@@ -9,7 +9,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <smooth/gui/window/toolwindow.h>
-#include <smooth/gui/window/backends/windowbackend.h>
+
+#include "backends/windowbackend.h"
 
 const S::Short	 S::GUI::ToolWindow::classID = S::Object::RequestClassID();
 

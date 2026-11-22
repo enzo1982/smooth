@@ -21,7 +21,7 @@
 #include <errno.h>
 
 #if defined __WIN32__
-#	include <smooth/backends/win32/backendwin32.h>
+#	include "../../backends/win32/backendwin32.h"
 
 #	include <io.h>
 

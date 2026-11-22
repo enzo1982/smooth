@@ -8,9 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/wayland/backendwayland.h>
-#include <smooth/backends/freedesktop/desktopsettings.h>
-#include <smooth/backends/platform.h>
+#include "backendwayland.h"
+
+#include "../freedesktop/desktopsettings.h"
+#include "../platform.h"
+
 #include <smooth/gui/application/application.h>
 #include <smooth/misc/math.h>
 #include <smooth/foreach.h>

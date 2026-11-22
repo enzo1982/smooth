@@ -8,10 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "timerthreads.h"
+
 #include <smooth/system/timer.h>
 #include <smooth/system/event.h>
 #include <smooth/system/system.h>
-#include <smooth/system/backends/threads/timerthreads.h>
 #include <smooth/templates/nonblocking.h>
 #include <smooth/init.h>
 

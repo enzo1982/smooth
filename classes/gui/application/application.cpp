@@ -8,6 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "../../backends/platform.h"
+
 #include <smooth/gui/application/application.h>
 #include <smooth/gui/window/window.h>
 #include <smooth/system/event.h>
@@ -18,13 +20,12 @@
 #include <smooth/files/directory.h>
 #include <smooth/foreach.h>
 #include <smooth/init.h>
-#include <smooth/backends/platform.h>
 #include <smooth/misc/mcp/server.h>
 
 #if defined __WIN32__
 #	include <windows.h>
 #elif defined __HAIKU__
-#	include <smooth/backends/haiku/backendhaiku.h>
+#	include "../../backends/haiku/backendhaiku.h"
 
 #	include <Roster.h>
 #	include <Path.h>

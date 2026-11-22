@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/imageloader/pci.h>
+#include "pci.h"
+
 #include <smooth/pciio.h>
 
 S::GUI::ImageLoaderPCI::ImageLoaderPCI(const String &iFileName) : ImageLoader(iFileName)

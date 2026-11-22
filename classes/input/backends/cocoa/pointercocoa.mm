@@ -8,7 +8,7 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/input/backends/cocoa/pointercocoa.h>
+#include "pointercocoa.h"
 
 S::Input::PointerBackend *CreatePointerCocoa()
 {

@@ -20,7 +20,7 @@
 #include <smooth/system/screen.h>
 
 #ifdef __WIN32__
-#	include <smooth/backends/win32/backendwin32.h>
+#	include "../../../backends/win32/backendwin32.h"
 #endif
 
 const S::Short	 S::GUI::Titlebar::classID = S::Object::RequestClassID();

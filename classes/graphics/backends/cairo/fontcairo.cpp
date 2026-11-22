@@ -10,7 +10,8 @@
 
 #include <type_traits>
 
-#include <smooth/graphics/backends/cairo/fontcairo.h>
+#include "fontcairo.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/files/file.h>
 #include <smooth/foreach.h>
@@ -19,7 +20,7 @@
 #include <cairo/cairo.h>
 #include <pango/pangocairo.h>
 
-#include <smooth/backends/freedesktop/desktopsettings.h>
+#include "../../../backends/freedesktop/desktopsettings.h"
 
 S::GUI::FontBackend *CreateFontCairo(const S::String &iFontName, S::Short iFontSize, S::Short iFontWeight, S::Short iFontStyle, const S::GUI::Color &iFontColor)
 {

@@ -8,7 +8,7 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/threads/backends/win32/mutexwin32.h>
+#include "mutexwin32.h"
 
 S::Threads::MutexBackend *CreateMutexWin32(S::Void *iMutex)
 {

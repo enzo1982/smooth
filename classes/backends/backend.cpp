@@ -8,11 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/backend.h>
-#include <smooth/backends/platform.h>
+#include "backend.h"
+#include "platform.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/backends/win32/backendwin32.h>
+	#include "win32/backendwin32.h"
 #endif
 
 S::Array<S::Backends::Backend *, S::Void *>		*S::Backends::Backend::backends = NIL;

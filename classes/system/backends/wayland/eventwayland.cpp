@@ -8,13 +8,16 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "../../../backends/platform.h"
+
+#include "eventwayland.h"
+
+#include "../../../gui/window/backends/wayland/windowwayland.h"
+#include "../../../backends/wayland/backendwayland.h"
+
 #include <smooth/system/event.h>
-#include <smooth/backends/platform.h>
 #include <smooth/system/system.h>
 #include <smooth/threads/thread.h>
-#include <smooth/system/backends/wayland/eventwayland.h>
-#include <smooth/gui/window/backends/wayland/windowwayland.h>
-#include <smooth/backends/wayland/backendwayland.h>
 
 #include <poll.h>
 #include <stdio.h>

@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/cocoa/bitmapcocoa.h>
+#include "bitmapcocoa.h"
+
 #include <smooth/graphics/bitmap.h>
 
 S::GUI::BitmapBackend *CreateBitmapCocoa_pV(S::Void *iBitmap)

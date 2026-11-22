@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "backends/screenbackend.h"
+
 #include <smooth/system/screen.h>
-#include <smooth/system/backends/screenbackend.h>
 #include <smooth/init.h>
 
 S::Int	 addScreenInitTmp = S::AddInitFunction(&S::System::Screen::Initialize);

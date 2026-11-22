@@ -8,9 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/xlib/bitmapxlib.h>
-#include <smooth/backends/platform.h>
-#include <smooth/backends/xlib/backendxlib.h>
+#include "bitmapxlib.h"
+
+#include "../../../backends/platform.h"
+#include "../../../backends/xlib/backendxlib.h"
 
 using namespace X11;
 

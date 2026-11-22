@@ -8,9 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/backend.h>
+#include "../classes/backends/backend.h"
+#include "../classes/i18n/translator_internal.h"
+
 #include <smooth/templates/nonblocking.h>
-#include <smooth/i18n/translator_internal.h>
 #include <smooth/gui/dialogs/messagebox.h>
 #include <smooth/threads/thread.h>
 #include <smooth/init.h>
@@ -20,7 +21,7 @@
 #if defined __WIN32__
 #	include <smooth/init.win32.h>
 
-#	include <smooth/backends/win32/backendwin32.h>
+#	include "../classes/backends/win32/backendwin32.h"
 #endif
 
 #include <iconv.h>

@@ -8,9 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/direct2d/fontdirectwrite.h>
-#include <smooth/backends/direct2d/backenddirect2d.h>
-#include <smooth/backends/platform.h>
+#include "fontdirectwrite.h"
+
+#include "../../../backends/direct2d/backenddirect2d.h"
+#include "../../../backends/platform.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/misc/math.h>
 

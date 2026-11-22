@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "backends/bitmapbackend.h"
+
 #include <smooth/graphics/bitmap.h>
-#include <smooth/graphics/backends/bitmapbackend.h>
 #include <smooth/graphics/surface.h>
 
 S::GUI::Bitmap::Bitmap(const int nil)

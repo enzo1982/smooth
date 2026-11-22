@@ -551,8 +551,10 @@ endif()
 set(extra_sources ${SMOOTH_WAYLAND_PROTOCOL_HEADERS})
 
 if(MSVC)
-	# Debugger visualizers and, for browsing in the IDE, the headers
-	file(GLOB_RECURSE headers RELATIVE "${PROJECT_SOURCE_DIR}" "${PROJECT_SOURCE_DIR}/include/smooth/*.h")
+	# Debugger visualizers and, for browsing in the IDE, the public and private headers
+	file(GLOB_RECURSE headers RELATIVE "${PROJECT_SOURCE_DIR}"
+		"${PROJECT_SOURCE_DIR}/include/smooth/*.h"
+		"${PROJECT_SOURCE_DIR}/classes/*.h")
 	list(APPEND extra_sources resources/smooth.natvis include/smooth.h ${headers})
 
 	# Show the folder structure in the IDE

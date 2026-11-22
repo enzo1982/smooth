@@ -8,10 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/window/backends/windowbackend.h>
+#include "windowbackend.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/gui/window/backends/gdi/windowgdi.h>
+	#include "gdi/windowgdi.h"
 #endif
 
 S::GUI::WindowBackend *CreateWindowBackend()

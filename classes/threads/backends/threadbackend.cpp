@@ -8,10 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/threads/backends/threadbackend.h>
+#include "threadbackend.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/threads/backends/win32/threadwin32.h>
+	#include "win32/threadwin32.h"
 #endif
 
 S::Threads::ThreadBackend *CreateThreadBackend(S::Void *iThread)

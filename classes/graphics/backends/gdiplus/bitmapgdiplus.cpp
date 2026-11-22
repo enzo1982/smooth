@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/gdiplus/bitmapgdiplus.h>
-#include <smooth/backends/platform.h>
+#include "bitmapgdiplus.h"
+
+#include "../../../backends/platform.h"
 
 S::GUI::BitmapBackend *CreateBitmapGDIPlus_pV(S::Void *iBitmap)
 {

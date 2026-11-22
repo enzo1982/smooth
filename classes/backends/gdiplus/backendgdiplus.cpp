@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/gdiplus/backendgdiplus.h>
-#include <smooth/backends/platform.h>
+#include "backendgdiplus.h"
+
+#include "../platform.h"
 
 S::Backends::Backend *CreateBackendGDIPlus()
 {

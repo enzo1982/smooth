@@ -8,10 +8,12 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/direct2d/surfacedirect2d.h>
-#include <smooth/graphics/backends/direct2d/bitmapdirect2d.h>
-#include <smooth/backends/direct2d/backenddirect2d.h>
-#include <smooth/backends/platform.h>
+#include "surfacedirect2d.h"
+#include "bitmapdirect2d.h"
+
+#include "../../../backends/direct2d/backenddirect2d.h"
+#include "../../../backends/platform.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/graphics/bitmap.h>
 #include <smooth/graphics/color.h>

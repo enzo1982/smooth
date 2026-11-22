@@ -8,10 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/clipboard/backends/clipboardbackend.h>
+#include "clipboardbackend.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/gui/clipboard/backends/win32/clipboardwin32.h>
+	#include "win32/clipboardwin32.h"
 #endif
 
 S::GUI::ClipboardBackend *CreateClipboardBackend(S::GUI::Window *window)

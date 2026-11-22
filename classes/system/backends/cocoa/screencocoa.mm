@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/system/backends/cocoa/screencocoa.h>
+#include "screencocoa.h"
+
 #include <smooth/input/pointer.h>
 #include <smooth/misc/math.h>
 

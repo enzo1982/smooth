@@ -8,10 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "../../../backends/win32/backendwin32.h"
+
 #include <smooth/gui/dialogs/filedlg.h>
 #include <smooth/gui/window/window.h>
 #include <smooth/files/directory.h>
-#include <smooth/backends/win32/backendwin32.h>
 #include <smooth/foreach.h>
 
 #include <windows.h>

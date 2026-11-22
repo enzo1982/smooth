@@ -8,13 +8,15 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/gui/window/backends/haiku/windowhaiku.h>
+#include "windowhaiku.h"
+
+#include "../../../../backends/haiku/backendhaiku.h"
+#include "../../../../system/backends/haiku/eventhaiku.h"
+
 #include <smooth/gui/window/window.h>
 #include <smooth/gui/application/application.h>
 #include <smooth/input/pointer.h>
 #include <smooth/misc/math.h>
-#include <smooth/backends/haiku/backendhaiku.h>
-#include <smooth/system/backends/haiku/eventhaiku.h>
 #include <smooth/system/system.h>
 #include <smooth/init.h>
 #include <smooth/foreach.h>

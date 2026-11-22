@@ -8,9 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/win32/backendwin32.h>
-#include <smooth/backends/platform.h>
-#include <smooth/graphics/backends/gdi/surfacegdi.h>
+#include "../../../backends/win32/backendwin32.h"
+#include "../../../backends/platform.h"
+
+#include "surfacegdi.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/graphics/bitmap.h>
 #include <smooth/graphics/color.h>

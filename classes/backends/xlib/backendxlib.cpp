@@ -8,9 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/xlib/backendxlib.h>
-#include <smooth/backends/freedesktop/desktopsettings.h>
-#include <smooth/backends/platform.h>
+#include "backendxlib.h"
+
+#include "../freedesktop/desktopsettings.h"
+#include "../platform.h"
 
 #include <stdio.h>
 #include <stdlib.h>

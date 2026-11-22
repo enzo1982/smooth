@@ -8,10 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/system/backends/timerbackend.h>
+#include "timerbackend.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/system/backends/win32/timerwin32.h>
+	#include "win32/timerwin32.h"
 #endif
 
 S::System::TimerBackend *CreateTimerBackend(S::System::Timer *timer)

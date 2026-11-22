@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/surfacebackend.h>
+#include "surfacebackend.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/graphics/bitmap.h>
 #include <smooth/graphics/color.h>
@@ -16,7 +17,7 @@
 #include <smooth/misc/math.h>
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/graphics/backends/gdi/surfacegdi.h>
+	#include "gdi/surfacegdi.h"
 #endif
 
 S::GUI::SurfaceBackend *CreateSurfaceBackend(S::Void *iSurface, const S::GUI::Size &maxSize)

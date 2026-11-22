@@ -8,8 +8,9 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/cocoa/backendcocoa.h>
-#include <smooth/system/backends/cocoa/eventcocoa.h>
+#include "backendcocoa.h"
+
+#include "../../system/backends/cocoa/eventcocoa.h"
 
 #include <smooth/gui/window/window.h>
 #include <smooth/gui/widgets/special/droparea.h>

@@ -8,10 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/system/backends/screenbackend.h>
+#include "screenbackend.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/system/backends/win32/screenwin32.h>
+	#include "win32/screenwin32.h"
 #endif
 
 S::System::ScreenBackend *CreateScreenBackend()

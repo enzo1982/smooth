@@ -8,9 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/system/backends/xlib/screenxlib.h>
-#include <smooth/backends/platform.h>
-#include <smooth/backends/xlib/backendxlib.h>
+#include "screenxlib.h"
+
+#include "../../../backends/platform.h"
+#include "../../../backends/xlib/backendxlib.h"
+
 #include <smooth/input/pointer.h>
 #include <smooth/misc/math.h>
 #include <smooth/init.h>

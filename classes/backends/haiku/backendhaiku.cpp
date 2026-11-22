@@ -8,7 +8,8 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/backends/haiku/backendhaiku.h>
+#include "backendhaiku.h"
+
 #include <smooth/gui/application/application.h>
 #include <smooth/files/file.h>
 

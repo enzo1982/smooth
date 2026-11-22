@@ -8,9 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
+#include "timerposix.h"
+
 #include <smooth/system/timer.h>
 #include <smooth/system/event.h>
-#include <smooth/system/backends/posix/timerposix.h>
 #include <smooth/init.h>
 
 #if defined(__FreeBSD__)

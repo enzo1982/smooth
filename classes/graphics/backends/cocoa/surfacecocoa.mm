@@ -8,8 +8,11 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/graphics/backends/cocoa/surfacecocoa.h>
-#include <smooth/graphics/backends/cocoa/fontcocoa.h>
+#include "surfacecocoa.h"
+#include "fontcocoa.h"
+
+#include "../../../backends/cocoa/backendcocoa.h"
+
 #include <smooth/graphics/surface.h>
 #include <smooth/graphics/bitmap.h>
 #include <smooth/graphics/color.h>
@@ -17,7 +20,6 @@
 #include <smooth/system/system.h>
 #include <smooth/files/file.h>
 #include <smooth/misc/math.h>
-#include <smooth/backends/cocoa/backendcocoa.h>
 #include <smooth/foreach.h>
 
 S::GUI::SurfaceBackend *CreateSurfaceCocoa(S::Void *iSurface, const S::GUI::Size &maxSize)

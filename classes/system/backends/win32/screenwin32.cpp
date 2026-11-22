@@ -8,8 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/system/backends/win32/screenwin32.h>
-#include <smooth/backends/win32/backendwin32.h>
+#include "screenwin32.h"
+
+#include "../../../backends/win32/backendwin32.h"
+
 #include <smooth/input/pointer.h>
 #include <smooth/init.h>
 

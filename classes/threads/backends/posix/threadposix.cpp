@@ -8,7 +8,7 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/threads/backends/posix/threadposix.h>
+#include "threadposix.h"
 
 S::Threads::ThreadBackend *CreateThreadPOSIX(S::Void *iThread)
 {

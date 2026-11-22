@@ -9,7 +9,8 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <smooth/threads/semaphore.h>
-#include <smooth/threads/backends/semaphorebackend.h>
+
+#include "backends/semaphorebackend.h"
 
 S::Threads::Semaphore::Semaphore(Int iValue, Void *iSemaphore)
 {

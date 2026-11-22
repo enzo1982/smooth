@@ -8,10 +8,10 @@
   * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
-#include <smooth/input/backends/pointerbackend.h>
+#include "pointerbackend.h"
 
 #if defined __WIN32__ && defined SMOOTH_STATIC
-	#include <smooth/input/backends/win32/pointerwin32.h>
+	#include "win32/pointerwin32.h"
 #endif
 
 S::Input::PointerBackend *CreatePointerBackend()

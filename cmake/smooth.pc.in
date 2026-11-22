@@ -1,0 +1,10 @@
+prefix=@SMOOTH_PC_PREFIX@
+libdir=@SMOOTH_PC_LIBDIR@
+includedir=@SMOOTH_PC_INCLUDEDIR@
+
+Name: smooth
+Description: The smooth Class Library
+URL: http://www.smooth-project.org/
+Version: @SMOOTH_RELEASE@
+Libs: -L${libdir} -lsmooth-@SMOOTH_VERSION@
+Cflags: -I${includedir}@SMOOTH_PC_CFLAGS@

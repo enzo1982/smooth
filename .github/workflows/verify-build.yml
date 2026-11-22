@@ -26,6 +26,7 @@ jobs:
           - os: windows-latest
             cc: gcc
             cxx: g++
+            options: -G Ninja
 
     runs-on: ${{ matrix.os }}
 
@@ -52,9 +53,13 @@ jobs:
       - run: git checkout HEAD^2
         if: ${{ github.event_name == 'pull_request' }}
       
-      - name: Build
+      - name: Configure
         env:
           CC: ${{ matrix.cc }}
           CXX: ${{ matrix.cxx }}
         run: |
-          make -j$(nproc)
+          cmake -S . -B build ${{ matrix.options }}
+
+      - name: Build
+        run: |
+          cmake --build build --parallel $(nproc)

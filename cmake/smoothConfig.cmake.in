@@ -1,0 +1,15 @@
+# CMake package for the smooth Class Library
+#
+# Usage:
+#
+#   find_package(smooth 0.9 REQUIRED)
+#   target_link_libraries(myapp PRIVATE smooth::smooth)
+
+include("${CMAKE_CURRENT_LIST_DIR}/smoothTargets.cmake")
+
+# smooth was built without RTTI. Projects deriving from smooth classes need to
+# disable it as well.
+if(@SMOOTH_NO_RTTI@)
+	set_property(TARGET smooth::smooth APPEND PROPERTY
+		INTERFACE_COMPILE_OPTIONS "$<$<COMPILE_LANGUAGE:CXX>:-fno-rtti>")
+endif()

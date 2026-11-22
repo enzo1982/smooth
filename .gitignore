@@ -1,5 +1,8 @@
 # Ignore artifacts created during build.
 BuildNumber
+/build/
+/build-*/
+CMakeUserPresets.json
 *.[oa]
 *.so
 *.so.*
@@ -8,9 +11,7 @@ BuildNumber
 *.exe
 *.pyc
 bin/*
-bin64/*
 lib/*
-lib64/*
 libraries/v8/libraries.cc
 libraries/v8/experimental-libraries.cc
 msvc/**/.vs/*

@@ -2,6 +2,8 @@ ChangeLog for smooth
 
 dd.mm.yy hh:mm - smooth alpha 0.9.11
 
+- migrated the build system to CMake
+
 - added support for rendering with Wayland
 - added support for rendering with Direct2D
 

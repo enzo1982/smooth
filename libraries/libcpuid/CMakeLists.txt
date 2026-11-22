@@ -16,7 +16,8 @@ set_property(SOURCE ${sources} APPEND PROPERTY COMPILE_DEFINITIONS
 	"VERSION=\"0.8.0\""
 	LIBCPUID_DISABLE_DEPRECATED)
 
-if(MSVC AND SMOOTH_ARCH STREQUAL "x86_64")
+# Arm64EC defines the x64 macros, so libcpuid uses the x64 assembler code there.
+if(MSVC AND (SMOOTH_ARCH STREQUAL "x86_64" OR SMOOTH_ARCH STREQUAL "arm64ec"))
 	enable_language(ASM_MASM)
 	list(APPEND sources masm-x64.asm)
 endif()

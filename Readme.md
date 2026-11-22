@@ -66,9 +66,9 @@ create them in the source folder instead. With other MinGW toolchains, also choo
     cmake -G "Visual Studio 17 2022" -A x64 ..
     cmake --build . --config Release
 
-Visual Studio 2022 needs CMake 3.21 and 2026 needs 4.2. `-A` can be `x64`, `Win32`, `Arm64` or `Arm`. The latter needs an
-older SDK: `-A Arm,version=10.0.22621.0`. The solution for use in the IDE is created in the build folder. Output is written
-to `[<platform>/]<configuration>`. Add `-DSMOOTH_OUTPUT_DIR=<folder>` to write the output to a different folder.
+Visual Studio 2022 needs CMake 3.21 and 2026 needs 4.2. `-A` can be `x64`, `Win32`, `Arm64`, `Arm64EC` or `Arm`. The latter
+needs an older SDK: `-A Arm,version=10.0.22621.0`. The solution for use in the IDE is created in the build folder. Output is
+written to `[<platform>/]<configuration>`. Add `-DSMOOTH_OUTPUT_DIR=<folder>` to write the output to a different folder.
 
 ### Build types
 

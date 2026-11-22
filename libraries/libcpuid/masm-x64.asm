@@ -28,6 +28,8 @@ exec_cpuid Proc
 	ret
 exec_cpuid endp
 
+; Arm64EC can only call x64 code at 4 byte aligned addresses
+align 4
 ; procedure cpu_rdtsc
 ; Signature: void cpu_rdtsc(uint64_t *result)
 cpu_rdtsc Proc
@@ -39,6 +41,7 @@ cpu_rdtsc Proc
 	ret
 cpu_rdtsc endp
 
+align 4
 ; procedure busy_sse_loop
 ; Signature: void busy_sse_loop(int cycles)
 busy_sse_loop Proc

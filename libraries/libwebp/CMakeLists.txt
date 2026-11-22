@@ -101,3 +101,15 @@ smooth_add_bundled_library(libwebp
 	sharpyuv/sharpyuv_sse2.c)
 
 target_include_directories(libwebp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+if(MSVC)
+	# libwebp takes Arm64EC for x64 and enables SSE and AVX2, which do not compile
+	# for it. An empty config.h turns off that detection, leaving just NEON.
+	if(SMOOTH_ARCH STREQUAL "arm64ec")
+		file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/config/src/webp/config.h"
+			CONTENT "/* Intentionally empty, see libraries/libwebp/CMakeLists.txt. */\n")
+
+		target_include_directories(libwebp PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/config")
+		target_compile_definitions(libwebp PRIVATE HAVE_CONFIG_H)
+	endif()
+endif()

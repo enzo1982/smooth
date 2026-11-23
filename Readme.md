@@ -10,7 +10,20 @@ Features provided by _smooth_ include:
 - simple to use multithreading API
 - file and network IO interface
 - completely transparent Unicode and software internationalization support
+- a built-in MCP server for controlling applications with AI agents
 - a libxml2 based XML parser
+
+
+Supported platforms
+-------------------
+
+- Windows XP and later
+- macOS 10.5 and later
+- Linux
+- FreeBSD, NetBSD and OpenBSD
+- Solaris
+- GNU Hurd
+- Haiku
 
 
 Installation
@@ -43,21 +56,21 @@ To uninstall, run `sudo make uninstall` in the build folder.
 ### macOS
 
 Use the same commands. Building is supported on macOS 10.5.8 Leopard and later using the Xcode Command Line Tools and
-CMake, which can be run as `/Applications/CMake.app/Contents/bin/cmake`. To create universal binaries, set
-`CMAKE_OSX_ARCHITECTURES`, e.g. `-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"`, or `"i386;x86_64;ppc"` with Xcode 3.
+CMake. To create universal binaries, set `CMAKE_OSX_ARCHITECTURES`, e.g. `-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"`,
+or `"i386;x86_64;ppc"`.
 
 ### Windows with MinGW
 
-MinGW builds need a native Windows CMake (included in the fre:ac CDKs), not the MSYS or Cygwin version.
+MinGW builds need a native Windows CMake, not the MSYS or Cygwin version.
 
-In a fre:ac CDK shell (x64, i686 or Arm64), use a separate build folder for each architecture:
+In a MinGW environment (x64, i686 or Arm64), use a separate build folder for each architecture:
 
     mkdir build-x64 && cd build-x64
     cmake -DCMAKE_BUILD_TYPE=Release ..
     make -j8
 
-This creates `bin64` and `lib64` (`bin` and `lib` for i686 and Arm64) in the build folder. Add `-DSMOOTH_OUTPUT_DIR=..` to
-create them in the source folder instead. With other MinGW toolchains, also choose a generator, e.g. `-G Ninja`.
+This creates `bin` and `lib` folders in the build folder. Add `-DSMOOTH_OUTPUT_DIR=..` to create them in the source
+folder instead. You may also choose a different generator, e.g. `-G Ninja`.
 
 ### Windows with Visual Studio
 
@@ -98,6 +111,12 @@ Additional targets are `smooth` (only the library) and `widgettest`.
 Using smooth
 ------------
 
+Include `smooth.h` wherever you use _smooth_. Additionally, include exactly one of these in a single source file of
+your project:
+
+- `smooth/main.h` in applications
+- `smooth/dll.h` in shared libraries using _smooth_
+
 On Unix-like systems, `make install` installs a CMake package and a pkg-config file, which provide the include path,
 library and compiler flags (including `-fno-rtti` if _smooth_ was built without RTTI). With CMake, use:
 
@@ -109,6 +128,10 @@ if _smooth_ is installed to a non-standard prefix.
 
 On Windows, the build folder contains the CMake package. Pass it as `-Dsmooth_DIR=<smooth build folder>`. Without
 CMake, add the `include` folder to your include path and link against the `smooth` library from the output folder.
+
+The samples in the `samples` folder show how to get started with _smooth_.
+
+See [AGENTS.md](AGENTS.md) for important notes and conventions.
 
 
 License

@@ -394,7 +394,7 @@ if(SMOOTH_BUNDLED_LIBCURL)
 	list(APPEND libs libcurl)
 
 	if(WIN32)
-		list(APPEND libs wldap32 crypt32 bcrypt)
+		list(APPEND libs wldap32 crypt32 secur32 bcrypt)
 	elseif(APPLE)
 		list(APPEND libs "-framework Security" -lldap)
 	endif()

@@ -30,7 +30,7 @@ dd.mm.yy hh:mm - smooth alpha 0.9.11
 - upgraded fribidi to version 1.0.18
 - upgraded libcpuid to version 0.8.0
 - upgraded libxml2 to version 2.15.4
-- upgraded libcurl to version 8.11.0
+- upgraded libcurl to version 8.18.0
 - upgraded libiconv to version 1.19
 - upgraded libpng to version 1.6.59
 - upgraded libwebp to version 1.6.0

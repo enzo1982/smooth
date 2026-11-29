@@ -324,15 +324,26 @@ S::Int S::GUI::SurfaceGDI::SetText(const String &string, const Rect &iRect, cons
 		/* Check for right to left characters in text.
 		 */
 		Bool	 rtlCharacters = False;
+		Bool	 rtlNumerals   = False;
 
-		for (Int i = 0; i < lineLength; i++) if (line[i] >= 0x0590 && line[i] <= 0x08FF) { rtlCharacters = True; break; }
+		for (Int i = 0; i < lineLength; i++)
+		{
+			Int	 character = line[i];
+
+			if (character < 0x0590 || character > 0x08FF) continue;
+
+			rtlCharacters = True;
+
+			if ((character >= 0x0660 && character <= 0x0669) ||
+			    (character >= 0x06F0 && character <= 0x06F9)) { rtlNumerals = True; break; }
+		}
 
 		/* Draw text, reordering if necessary.
 		 */
 		Rect	 tRect = rightToLeft.TranslateRect(rect);
 		RECT	 wRect = { tRect.left, tRect.top, tRect.right, tRect.bottom };
 
-		if (rtlCharacters && Setup::useIconv)
+		if (rtlCharacters && !rtlNumerals && Setup::useIconv)
 		{
 			String		 visualLine;
 
@@ -378,9 +389,8 @@ S::Int S::GUI::SurfaceGDI::SetText(const String &string, const Rect &iRect, cons
 		else
 		{
 			/* Let Windows do any reordering and ligating.
-			 * Works with Kanji, but RTL is only supported
-			 * on XP and later versions of Windows and even
-			 * later versions get the base direction wrong.
+			 * Works with Kanji, but some versions of
+			 * Windows get the base direction wrong.
 			 */
 			SetTextAlign(paintContext, TA_LEFT);
 

@@ -23,6 +23,7 @@
 #include <smooth/gui/widgets/layer.h>
 #include <smooth/gui/window/window.h>
 #include <smooth/i18n/translator.h>
+#include <smooth/i18n/number.h>
 #include <smooth/misc/math.h>
 #include <smooth/misc/string.h>
 #include <smooth/init.h>
@@ -122,32 +123,32 @@ S::GUI::Dialogs::ColorSelection::ColorSelection()
 	hextext->SetOrientation(OR_UPPERRIGHT);
 	hextext->SetFont(Font(Font::Default, Font::DefaultSize, Font::Normal, Font::Normal, Setup::TextColor));
 
-	hueedit		= new EditBox(String::FromInt(acthue), Point(37, 34), Size(30, 0), 3);
+	hueedit		= new EditBox(I18n::Number::GetLocalizedNumberString(acthue), Point(37, 34), Size(30, 0), 3);
 	hueedit->onInput.Connect(&ColorSelection::ColorDlgHueEdit, this);
 	hueedit->SetFlags(EDB_NUMERIC);
 	hueedit->SetOrientation(OR_UPPERRIGHT);
 
-	satedit		= new EditBox(String::FromInt(actsat), Point(37, hueedit->GetY() + 26), Size(30, 0), 3);
+	satedit		= new EditBox(I18n::Number::GetLocalizedNumberString(actsat), Point(37, hueedit->GetY() + 26), Size(30, 0), 3);
 	satedit->onInput.Connect(&ColorSelection::ColorDlgSatEdit, this);
 	satedit->SetFlags(EDB_NUMERIC);
 	satedit->SetOrientation(OR_UPPERRIGHT);
 
-	valedit		= new EditBox(String::FromInt(actval), Point(37, satedit->GetY() + 26), Size(30, 0), 3);
+	valedit		= new EditBox(I18n::Number::GetLocalizedNumberString(actval), Point(37, satedit->GetY() + 26), Size(30, 0), 3);
 	valedit->onInput.Connect(&ColorSelection::ColorDlgValEdit, this);
 	valedit->SetFlags(EDB_NUMERIC);
 	valedit->SetOrientation(OR_UPPERRIGHT);
 
-	rededit		= new EditBox(String::FromInt(actred), Point(37, valedit->GetY() + 26), Size(30, 0), 3);
+	rededit		= new EditBox(I18n::Number::GetLocalizedNumberString(actred), Point(37, valedit->GetY() + 26), Size(30, 0), 3);
 	rededit->onInput.Connect(&ColorSelection::ColorDlgRedEdit, this);
 	rededit->SetFlags(EDB_NUMERIC);
 	rededit->SetOrientation(OR_UPPERRIGHT);
 
-	greenedit	= new EditBox(String::FromInt(actgreen), Point(37, rededit->GetY() + 26), Size(30, 0), 3);
+	greenedit	= new EditBox(I18n::Number::GetLocalizedNumberString(actgreen), Point(37, rededit->GetY() + 26), Size(30, 0), 3);
 	greenedit->onInput.Connect(&ColorSelection::ColorDlgGreenEdit, this);
 	greenedit->SetFlags(EDB_NUMERIC);
 	greenedit->SetOrientation(OR_UPPERRIGHT);
 
-	blueedit	= new EditBox(String::FromInt(actblue), Point(37, greenedit->GetY() + 26), Size(30, 0), 3);
+	blueedit	= new EditBox(I18n::Number::GetLocalizedNumberString(actblue), Point(37, greenedit->GetY() + 26), Size(30, 0), 3);
 	blueedit->onInput.Connect(&ColorSelection::ColorDlgBlueEdit, this);
 	blueedit->SetFlags(EDB_NUMERIC);
 	blueedit->SetOrientation(OR_UPPERRIGHT);
@@ -259,12 +260,12 @@ S::Int S::GUI::Dialogs::ColorSelection::SetColor(const Color &newColor)
 
 	ColorDlgUpdateHexValue();
 
-	hueedit->SetText(String::FromInt(acthue));
-	satedit->SetText(String::FromInt(actsat));
-	valedit->SetText(String::FromInt(actval));
-	rededit->SetText(String::FromInt(actred));
-	greenedit->SetText(String::FromInt(actgreen));
-	blueedit->SetText(String::FromInt(actblue));
+	hueedit->SetText(I18n::Number::GetLocalizedNumberString(acthue));
+	satedit->SetText(I18n::Number::GetLocalizedNumberString(actsat));
+	valedit->SetText(I18n::Number::GetLocalizedNumberString(actval));
+	rededit->SetText(I18n::Number::GetLocalizedNumberString(actred));
+	greenedit->SetText(I18n::Number::GetLocalizedNumberString(actgreen));
+	blueedit->SetText(I18n::Number::GetLocalizedNumberString(actblue));
 	hexedit->SetText(hexval);
 
 	return Success();
@@ -440,10 +441,10 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgMessageProc(Int message, Int wpara
 
 					ColorDlgUpdateHexValue();
 
-					hueedit->SetText(String::FromInt(acthue));
-					rededit->SetText(String::FromInt(actred));
-					greenedit->SetText(String::FromInt(actgreen));
-					blueedit->SetText(String::FromInt(actblue));
+					hueedit->SetText(I18n::Number::GetLocalizedNumberString(acthue));
+					rededit->SetText(I18n::Number::GetLocalizedNumberString(actred));
+					greenedit->SetText(I18n::Number::GetLocalizedNumberString(actgreen));
+					blueedit->SetText(I18n::Number::GetLocalizedNumberString(actblue));
 					hexedit->SetText(hexval);
 				}
 			}
@@ -475,11 +476,11 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgMessageProc(Int message, Int wpara
 
 					ColorDlgUpdateHexValue();
 
-					valedit->SetText(String::FromInt(actval));
-					satedit->SetText(String::FromInt(actsat));
-					rededit->SetText(String::FromInt(actred));
-					greenedit->SetText(String::FromInt(actgreen));
-					blueedit->SetText(String::FromInt(actblue));
+					valedit->SetText(I18n::Number::GetLocalizedNumberString(actval));
+					satedit->SetText(I18n::Number::GetLocalizedNumberString(actsat));
+					rededit->SetText(I18n::Number::GetLocalizedNumberString(actred));
+					greenedit->SetText(I18n::Number::GetLocalizedNumberString(actgreen));
+					blueedit->SetText(I18n::Number::GetLocalizedNumberString(actblue));
 					hexedit->SetText(hexval);
 				}
 			}
@@ -598,12 +599,12 @@ S::Void S::GUI::Dialogs::ColorSelection::OnSelectOriginalColor()
 
 	ColorDlgUpdateHexValue();
 
-	hueedit->SetText(String::FromInt(acthue));
-	satedit->SetText(String::FromInt(actsat));
-	valedit->SetText(String::FromInt(actval));
-	rededit->SetText(String::FromInt(actred));
-	greenedit->SetText(String::FromInt(actgreen));
-	blueedit->SetText(String::FromInt(actblue));
+	hueedit->SetText(I18n::Number::GetLocalizedNumberString(acthue));
+	satedit->SetText(I18n::Number::GetLocalizedNumberString(actsat));
+	valedit->SetText(I18n::Number::GetLocalizedNumberString(actval));
+	rededit->SetText(I18n::Number::GetLocalizedNumberString(actred));
+	greenedit->SetText(I18n::Number::GetLocalizedNumberString(actgreen));
+	blueedit->SetText(I18n::Number::GetLocalizedNumberString(actblue));
 	hexedit->SetText(hexval);
 
 	dlgwnd->SetUpdateRect(vsrect);
@@ -621,10 +622,10 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgHueSlider()
 
 	if (updatetext)
 	{
-		hueedit->SetText(String::FromInt(acthue));
-		rededit->SetText(String::FromInt(actred));
-		greenedit->SetText(String::FromInt(actgreen));
-		blueedit->SetText(String::FromInt(actblue));
+		hueedit->SetText(I18n::Number::GetLocalizedNumberString(acthue));
+		rededit->SetText(I18n::Number::GetLocalizedNumberString(actred));
+		greenedit->SetText(I18n::Number::GetLocalizedNumberString(actgreen));
+		blueedit->SetText(I18n::Number::GetLocalizedNumberString(actblue));
 	}
 
 	if (updatehextext)
@@ -654,10 +655,10 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgSatSlider()
 
 	if (updatetext)
 	{
-		satedit->SetText(String::FromInt(actsat));
-		rededit->SetText(String::FromInt(actred));
-		greenedit->SetText(String::FromInt(actgreen));
-		blueedit->SetText(String::FromInt(actblue));
+		satedit->SetText(I18n::Number::GetLocalizedNumberString(actsat));
+		rededit->SetText(I18n::Number::GetLocalizedNumberString(actred));
+		greenedit->SetText(I18n::Number::GetLocalizedNumberString(actgreen));
+		blueedit->SetText(I18n::Number::GetLocalizedNumberString(actblue));
 	}
 
 	if (updatehextext)
@@ -687,10 +688,10 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgValSlider()
 
 	if (updatetext)
 	{
-		valedit->SetText(String::FromInt(actval));
-		rededit->SetText(String::FromInt(actred));
-		greenedit->SetText(String::FromInt(actgreen));
-		blueedit->SetText(String::FromInt(actblue));
+		valedit->SetText(I18n::Number::GetLocalizedNumberString(actval));
+		rededit->SetText(I18n::Number::GetLocalizedNumberString(actred));
+		greenedit->SetText(I18n::Number::GetLocalizedNumberString(actgreen));
+		blueedit->SetText(I18n::Number::GetLocalizedNumberString(actblue));
 	}
 
 	if (updatehextext)
@@ -718,10 +719,10 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgRedSlider()
 
 	if (updatetext)
 	{
-		hueedit->SetText(String::FromInt(acthue));
-		satedit->SetText(String::FromInt(actsat));
-		valedit->SetText(String::FromInt(actval));
-		rededit->SetText(String::FromInt(actred));
+		hueedit->SetText(I18n::Number::GetLocalizedNumberString(acthue));
+		satedit->SetText(I18n::Number::GetLocalizedNumberString(actsat));
+		valedit->SetText(I18n::Number::GetLocalizedNumberString(actval));
+		rededit->SetText(I18n::Number::GetLocalizedNumberString(actred));
 	}
 
 	if (updatehextext)
@@ -749,10 +750,10 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgGreenSlider()
 
 	if (updatetext)
 	{
-		hueedit->SetText(String::FromInt(acthue));
-		satedit->SetText(String::FromInt(actsat));
-		valedit->SetText(String::FromInt(actval));
-		greenedit->SetText(String::FromInt(actgreen));
+		hueedit->SetText(I18n::Number::GetLocalizedNumberString(acthue));
+		satedit->SetText(I18n::Number::GetLocalizedNumberString(actsat));
+		valedit->SetText(I18n::Number::GetLocalizedNumberString(actval));
+		greenedit->SetText(I18n::Number::GetLocalizedNumberString(actgreen));
 	}
 
 	if (updatehextext)
@@ -780,10 +781,10 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgBlueSlider()
 
 	if (updatetext)
 	{
-		hueedit->SetText(String::FromInt(acthue));
-		satedit->SetText(String::FromInt(actsat));
-		valedit->SetText(String::FromInt(actval));
-		blueedit->SetText(String::FromInt(actblue));
+		hueedit->SetText(I18n::Number::GetLocalizedNumberString(acthue));
+		satedit->SetText(I18n::Number::GetLocalizedNumberString(actsat));
+		valedit->SetText(I18n::Number::GetLocalizedNumberString(actval));
+		blueedit->SetText(I18n::Number::GetLocalizedNumberString(actblue));
 	}
 
 	if (updatehextext)
@@ -802,7 +803,7 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgBlueSlider()
 
 void S::GUI::Dialogs::ColorSelection::ColorDlgHueEdit()
 {
-	Int	 newhue = Math::Max(0, Math::Min(255, (Int) hueedit->GetText().ToInt()));
+	Int	 newhue = Math::Max(0, Math::Min(255, (Int) I18n::Number::ParseLocalizedInt(hueedit->GetText())));
 
 	if (newhue != acthue)
 	{
@@ -816,7 +817,7 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgHueEdit()
 
 void S::GUI::Dialogs::ColorSelection::ColorDlgSatEdit()
 {
-	Int	 newsat = Math::Max(0, Math::Min(255, (Int) satedit->GetText().ToInt()));
+	Int	 newsat = Math::Max(0, Math::Min(255, (Int) I18n::Number::ParseLocalizedInt(satedit->GetText())));
 
 	if (newsat != actsat)
 	{
@@ -830,7 +831,7 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgSatEdit()
 
 void S::GUI::Dialogs::ColorSelection::ColorDlgValEdit()
 {
-	Int	 newval = Math::Max(0, Math::Min(255, (Int) valedit->GetText().ToInt()));
+	Int	 newval = Math::Max(0, Math::Min(255, (Int) I18n::Number::ParseLocalizedInt(valedit->GetText())));
 
 	if (newval != actval)
 	{
@@ -844,7 +845,7 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgValEdit()
 
 void S::GUI::Dialogs::ColorSelection::ColorDlgRedEdit()
 {
-	Int	 newred = Math::Max(0, Math::Min(255, (Int) rededit->GetText().ToInt()));
+	Int	 newred = Math::Max(0, Math::Min(255, (Int) I18n::Number::ParseLocalizedInt(rededit->GetText())));
 
 	if (newred != Color(acthue, actsat, actval, Color::HSV).ConvertTo(Color::RGB).GetRed())
 	{
@@ -858,7 +859,7 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgRedEdit()
 
 void S::GUI::Dialogs::ColorSelection::ColorDlgGreenEdit()
 {
-	Int	 newgreen = Math::Max(0, Math::Min(255, (Int) greenedit->GetText().ToInt()));
+	Int	 newgreen = Math::Max(0, Math::Min(255, (Int) I18n::Number::ParseLocalizedInt(greenedit->GetText())));
 
 	if (newgreen != Color(acthue, actsat, actval, Color::HSV).ConvertTo(Color::RGB).GetGreen())
 	{
@@ -872,7 +873,7 @@ void S::GUI::Dialogs::ColorSelection::ColorDlgGreenEdit()
 
 void S::GUI::Dialogs::ColorSelection::ColorDlgBlueEdit()
 {
-	Int	 newblue = Math::Max(0, Math::Min(255, (Int) blueedit->GetText().ToInt()));
+	Int	 newblue = Math::Max(0, Math::Min(255, (Int) I18n::Number::ParseLocalizedInt(blueedit->GetText())));
 
 	if (newblue != Color(acthue, actsat, actval, Color::HSV).ConvertTo(Color::RGB).GetBlue())
 	{

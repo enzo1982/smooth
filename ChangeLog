@@ -5,6 +5,7 @@ dd.mm.yy hh:mm - smooth alpha 0.9.11
 - added support for rendering with Wayland
 - added support for rendering with Direct2D
 
+- added support for localized numerals (e.g. Eastern Arabic)
 - added an MCP server that can be started with --mcp:stdio
 
 - windowgdi.cpp		- fixed IME pre-edit font size being too small
@@ -12,6 +13,10 @@ dd.mm.yy hh:mm - smooth alpha 0.9.11
 - filedlg_gtk.cpp	- fixed GTK file dialog appearing in the background on X11 systems
 - timerposix.cpp	- fixed potential deadlocks when using POSIX timers with GLib/GTK
 - cursor.cpp		- fixed hang when scrolling in very narrow edit fields
+			- allow localized digits and separators in numeric edit boxes
+- number.cpp		- added functions for localizing and parsing number strings
+- locale.cpp		- added locale helper functions
+- unicode.cpp		- added Unicode helper functions
 
 - fixed crash querying CPU info on systems without affinity setting support in libcpuid
 - fixed compilation with Xcode 16.3 and later toolchains

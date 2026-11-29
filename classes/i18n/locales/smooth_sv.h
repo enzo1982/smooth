@@ -1,5 +1,5 @@
  /* The smooth Class Library
-  * Copyright (C) 1998-2021 Robert Kausch <robert.kausch@gmx.net>
+  * Copyright (C) 1998-2026 Robert Kausch <robert.kausch@gmx.net>
   *
   * This library is free software; you can redistribute it and/or
   * modify it under the terms of "The Artistic License, Version 2.0".
@@ -13,7 +13,7 @@
 
 static const char *smooth_sv = 
 
-	"<?xml version=\"1.0\" encoding=\"UTF-8\"?>			\
+	"<?xml version=\"1.0\" encoding=\"UTF-8\"?>				\
 	 <LangFile>								\
 	   <info>								\
 	     <property name=\"program\">smooth</property>			\
@@ -22,6 +22,8 @@ static const char *smooth_sv =
 	     <property name=\"encoding\">UTF-8</property>			\
 	   </info>								\
 	   <data>								\
+	     <entry string=\"0123456789.,3;0\">0123456789, 3;0</entry>		\
+										\
 	     <entry string=\"OK\">OK</entry>					\
 	     <entry string=\"Cancel\">Avbryt</entry>				\
 	     <entry string=\"Yes\">Ja</entry>					\

@@ -905,10 +905,12 @@
     <ClCompile Include="..\..\classes\io\filters\filter_bzip2.cpp" />
     <ClCompile Include="..\..\classes\io\filters\filter_xor.cpp" />
     <ClCompile Include="..\..\classes\i18n\language.cpp" />
+    <ClCompile Include="..\..\classes\i18n\locale.cpp" />
     <ClCompile Include="..\..\classes\i18n\number.cpp" />
     <ClCompile Include="..\..\classes\i18n\section.cpp" />
     <ClCompile Include="..\..\classes\i18n\translator.cpp" />
     <ClCompile Include="..\..\classes\i18n\translator_internal.cpp" />
+    <ClCompile Include="..\..\classes\i18n\unicode.cpp" />
     <ClCompile Include="..\..\classes\net\protocols\file.cpp">
       <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(IntDir)%(Filename)1.obj</ObjectFileName>
       <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">$(IntDir)%(Filename)1.obj</ObjectFileName>
@@ -945,6 +947,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\classes\i18n\locales\smooth_ar.h" />
+    <ClInclude Include="..\..\classes\i18n\locales\smooth_ar@East.h" />
     <ClInclude Include="..\..\classes\i18n\locales\smooth_bg.h" />
     <ClInclude Include="..\..\classes\i18n\locales\smooth_ca.h" />
     <ClInclude Include="..\..\classes\i18n\locales\smooth_cs.h" />
@@ -1206,10 +1209,12 @@
     <ClInclude Include="..\..\include\smooth\threads\backends\win32\semaphorewin32.h" />
     <ClInclude Include="..\..\include\smooth\threads\backends\win32\threadwin32.h" />
     <ClInclude Include="..\..\include\smooth\i18n\language.h" />
+    <ClInclude Include="..\..\include\smooth\i18n\locale.h" />
     <ClInclude Include="..\..\include\smooth\i18n\number.h" />
     <ClInclude Include="..\..\include\smooth\i18n\section.h" />
     <ClInclude Include="..\..\include\smooth\i18n\translator.h" />
     <ClInclude Include="..\..\include\smooth\i18n\translator_internal.h" />
+    <ClInclude Include="..\..\include\smooth\i18n\unicode.h" />
     <ClInclude Include="..\..\include\smooth\files\directory.h" />
     <ClInclude Include="..\..\include\smooth\files\file.h" />
     <ClInclude Include="..\..\include\smooth\input\pointer.h" />

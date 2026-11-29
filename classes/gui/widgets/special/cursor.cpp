@@ -17,6 +17,8 @@
 #include <smooth/input/keyboard.h>
 #include <smooth/input/pointer.h>
 #include <smooth/i18n/translator.h>
+#include <smooth/i18n/number.h>
+#include <smooth/i18n/unicode.h>
 #include <smooth/misc/binary.h>
 #include <smooth/misc/math.h>
 #include <smooth/system/system.h>
@@ -25,6 +27,33 @@
 #include <fribidi/fribidi.h>
 
 static const S::Int	 CF_NOINPUT = 1 << 30;
+
+static S::Bool IsNumberString(const S::String &string)
+{
+	if (string.Length() == 0) return S::False;
+
+	for (S::Int i = 0; i < string.Length(); i++)
+	{
+		if (!S::I18n::Number::IsNumberCharacter(string[i])) return S::False;
+	}
+
+	return S::True;
+}
+
+static S::Int GetTextLength(const S::String &string)
+{
+	/* Count characters without bidi formatting marks, so text
+	 * inserted for display does not count against maxSize.
+	 */
+	S::Int	 length = 0;
+
+	for (S::Int i = 0; i < string.Length(); i++)
+	{
+		if (!S::I18n::Unicode::IsBidiMark(string[i])) length++;
+	}
+
+	return length;
+}
 
 const S::Short	 S::GUI::Cursor::classID = S::Object::RequestClassID();
 
@@ -277,9 +306,11 @@ S::Int S::GUI::Cursor::Process(Int message, Int wParam, Int lParam)
 
 				String	 insertText = Clipboard(container->GetContainerWindow()).GetSelectionText();
 
-				if (insertText.Length() > 0 && (insertText.Length() + text.Length()) <= maxSize)
+				if (Binary::IsFlagSet(container->GetFlags(), EDB_NUMERIC)) insertText = insertText.Trim();
+
+				if (insertText.Length() > 0 && (GetTextLength(insertText) + GetTextLength(text)) <= maxSize)
 				{
-					if (Binary::IsFlagSet(container->GetFlags(), EDB_NUMERIC) && (insertText.ToInt() == 0 && insertText[0] != '0')) break;
+					if (Binary::IsFlagSet(container->GetFlags(), EDB_NUMERIC) && !IsNumberString(insertText)) break;
 
 					if (selected) RemoveHistoryEntry();
 
@@ -679,9 +710,11 @@ S::Void S::GUI::Cursor::InsertFromClipboard()
 
 	String	 insertText = Clipboard(container->GetContainerWindow()).GetClipboardText();
 
-	if (insertText.Length() > 0 && (insertText.Length() + text.Length()) <= maxSize)
+	if (Binary::IsFlagSet(container->GetFlags(), EDB_NUMERIC)) insertText = insertText.Trim();
+
+	if (insertText.Length() > 0 && (GetTextLength(insertText) + GetTextLength(text)) <= maxSize)
 	{
-		if (Binary::IsFlagSet(container->GetFlags(), EDB_NUMERIC) && (insertText.ToInt() == 0 && insertText[0] != '0')) return;
+		if (Binary::IsFlagSet(container->GetFlags(), EDB_NUMERIC) && !IsNumberString(insertText)) return;
 
 		if (selected) RemoveHistoryEntry();
 
@@ -1079,8 +1112,8 @@ S::Void S::GUI::Cursor::OnInput(Int character, Int flags)
 {
 	/* Called when a character is entered.
 	 */
-	if (!focussed)					      return;
-	if (text.Length() == maxSize && markStart == markEnd) return;
+	if (!focussed)						    return;
+	if (GetTextLength(text) >= maxSize && markStart == markEnd) return;
 
 	if (character >= 0x20 && character != 0x7F && IsActive())
 	{
@@ -1092,7 +1125,7 @@ S::Void S::GUI::Cursor::OnInput(Int character, Int flags)
 
 		this->flags ^= CF_NOINPUT;
 
-		if (!Binary::IsFlagSet(container->GetFlags(), EDB_NUMERIC) || (character >= '0' && character <= '9') || character == '-' || character == '.')
+		if (!Binary::IsFlagSet(container->GetFlags(), EDB_NUMERIC) || I18n::Number::IsNumberCharacter(character))
 		{
 			String	 insertText;
 

@@ -1,5 +1,5 @@
  /* The smooth Class Library
-  * Copyright (C) 1998-2014 Robert Kausch <robert.kausch@gmx.net>
+  * Copyright (C) 1998-2026 Robert Kausch <robert.kausch@gmx.net>
   *
   * This library is free software; you can redistribute it and/or
   * modify it under the terms of "The Artistic License, Version 2.0".
@@ -22,12 +22,14 @@ static const char *smooth_hi =
 	     <property name=\"encoding\">UTF-8</property>			\
 	   </info>								\
 	   <data>								\
+	     <entry string=\"0123456789.,3;0\">0123456789.,3;2;0</entry>	\
+										\
 	     <entry string=\"OK\">ठीक</entry>					\
 	     <entry string=\"Cancel\">रद्द कर</entry>				\
 	     <entry string=\"Yes\">ह</entry>					\
 	     <entry string=\"No\">नह</entry>					\
 	     <entry string=\"Retry\">फिर कोशिश करें</entry>			\
-	     <entry string=\"Abort\">छोड़ें</entry>					\
+	     <entry string=\"Abort\">छोड़ें</entry>				\
 	     <entry string=\"Ignore\">नज़रअंदाज़ करें</entry>			\
 										\
 	     <entry string=\"Undo\">पहले जैसा</entry>				\

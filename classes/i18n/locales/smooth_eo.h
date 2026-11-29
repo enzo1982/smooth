@@ -1,5 +1,5 @@
  /* The smooth Class Library
-  * Copyright (C) 1998-2014 Robert Kausch <robert.kausch@gmx.net>
+  * Copyright (C) 1998-2026 Robert Kausch <robert.kausch@gmx.net>
   *
   * This library is free software; you can redistribute it and/or
   * modify it under the terms of "The Artistic License, Version 2.0".
@@ -22,6 +22,8 @@ static const char *smooth_eo =
 	     <property name=\"encoding\">UTF-8</property>				\
 	   </info>									\
 	   <data>									\
+	     <entry string=\"0123456789.,3;0\">0123456789, 3;0</entry>			\
+											\
 	     <entry string=\"OK\">Konfirmu</entry>					\
 	     <entry string=\"Cancel\">Rezignu</entry>					\
 	     <entry string=\"Yes\">Jes</entry>						\

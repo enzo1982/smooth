@@ -1053,6 +1053,9 @@
     <ClCompile Include="..\..\classes\i18n\language.cpp">
       <Filter>Quelldateien\classes\i18n</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\classes\i18n\locale.cpp">
+      <Filter>Quelldateien\classes\i18n</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\classes\i18n\number.cpp">
       <Filter>Quelldateien\classes\i18n</Filter>
     </ClCompile>
@@ -1063,6 +1066,9 @@
       <Filter>Quelldateien\classes\i18n</Filter>
     </ClCompile>
     <ClCompile Include="..\..\classes\i18n\translator_internal.cpp">
+      <Filter>Quelldateien\classes\i18n</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\classes\i18n\unicode.cpp">
       <Filter>Quelldateien\classes\i18n</Filter>
     </ClCompile>
     <ClCompile Include="..\..\classes\net\protocols\file.cpp">
@@ -1176,6 +1182,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\classes\i18n\locales\smooth_ar.h">
+      <Filter>Quelldateien\classes\i18n\locales</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\classes\i18n\locales\smooth_ar@East.h">
       <Filter>Quelldateien\classes\i18n\locales</Filter>
     </ClInclude>
     <ClInclude Include="..\..\classes\i18n\locales\smooth_bg.h">
@@ -1841,6 +1850,9 @@
     <ClInclude Include="..\..\include\smooth\i18n\language.h">
       <Filter>Headerdateien\smooth\i18n</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\include\smooth\i18n\locale.h">
+      <Filter>Headerdateien\smooth\i18n</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\include\smooth\i18n\number.h">
       <Filter>Headerdateien\smooth\i18n</Filter>
     </ClInclude>
@@ -1851,6 +1863,9 @@
       <Filter>Headerdateien\smooth\i18n</Filter>
     </ClInclude>
     <ClInclude Include="..\..\include\smooth\i18n\translator_internal.h">
+      <Filter>Headerdateien\smooth\i18n</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\include\smooth\i18n\unicode.h">
       <Filter>Headerdateien\smooth\i18n</Filter>
     </ClInclude>
     <ClInclude Include="..\..\include\smooth\files\directory.h">

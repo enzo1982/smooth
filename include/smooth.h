@@ -86,8 +86,10 @@
 
 #include "smooth/graphics/imageloader/imageloader.h"
 
+#include "smooth/i18n/locale.h"
 #include "smooth/i18n/number.h"
 #include "smooth/i18n/translator.h"
+#include "smooth/i18n/unicode.h"
 
 #include "smooth/misc/encoding/base64.h"
 #include "smooth/misc/encoding/urlencode.h"

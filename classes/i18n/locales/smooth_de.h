@@ -69,7 +69,7 @@ static const char *smooth_de =
 	     <entry string=\"V\">H</entry>						\
 											\
 	     <entry string=\"Tip of the day\">Tipp des Tages</entry>			\
-	     <entry string=\"Did you know...\">Wussten Sie schon...</entry>		\
+	     <entry string=\"Did you know...\">Wusstest du schon...</entry>		\
 	     <entry string=\"Show tips on startup\">Tipps beim Start anzeigen</entry>	\
 	     <entry string=\"Next tip\">Nächster Tipp</entry>				\
 	   </data>									\

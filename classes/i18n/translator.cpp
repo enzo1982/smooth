@@ -136,7 +136,7 @@ S::String S::I18n::Translator::GetUserDefaultLanguageCode()
 							else if (SUBLANGID(langid) == SUBLANG_ENGLISH_CAN)		  code = "en_CA";
 							else if (SUBLANGID(langid) == SUBLANG_ENGLISH_NZ)		  code = "en_NZ";
 							else if (SUBLANGID(langid) == SUBLANG_ENGLISH_US)		  code = "en_US";
-							else if (SUBLANGID(langid) == SUBLANG_ENGLISH_UK)		  code = "en_UK";
+							else if (SUBLANGID(langid) == SUBLANG_ENGLISH_UK)		  code = "en_GB";
 							break;
 		case LANG_AFRIKAANS:	code = "af";	break;
 		case LANG_ALBANIAN:	code = "sq";	break;
@@ -345,6 +345,11 @@ S::Int S::I18n::Translator::SelectUserDefaultLanguage()
 	 */
 	if (ActivateLanguage(String(appPrefix).Append("_").Append(code).Append(".xml")) == Success()) return Success();
 
+	/* Try both en_GB and the formerly used en_UK for British English.
+	 */
+	if	(code == "en_GB" && ActivateLanguage(String(appPrefix).Append("_en_UK.xml")) == Success()) return Success();
+	else if (code == "en_UK" && ActivateLanguage(String(appPrefix).Append("_en_GB.xml")) == Success()) return Success();
+
 	/* If failed, try without the script code if applicable.
 	 */
 	if (code.Contains("@"))
@@ -537,6 +542,15 @@ S::Int S::I18n::Translator::ActivateLanguage(const String &magic)
 
 					defaultTranslator->ActivateLanguage(id);
 				}
+			}
+
+			/* Fall back to internal for English variants without separate translations.
+			 */
+			if (defaultTranslator->GetActiveLanguageID() != id && (code == "en" || code.StartsWith("en_")))
+			{
+				id = "internal";
+
+				defaultTranslator->ActivateLanguage(id);
 			}
 
 			/* Activate user default language if setting the application language failed.

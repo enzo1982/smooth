@@ -12,11 +12,7 @@
 
 #include "socket.h"
 
-#if defined __WIN32__
-#	include <winsock2.h>
-#else
-#	include <arpa/inet.h>
-#endif
+#include <string.h>
 
 S::IO::DriverSOCKS4::DriverSOCKS4(const String &proxy, Int socksPort, const String &hostName, Int port) : Driver()
 {
@@ -62,8 +58,8 @@ S::Void S::IO::DriverSOCKS4::Connect(const String &proxy, Int socksPort, const S
 
 		socksdata[0] = 4;
 		socksdata[1] = 1;
-		socksdata[2] = htons((short) port) % 256;
-		socksdata[3] = htons((short) port) / 256;
+		socksdata[2] = (port >> 8) & 255;
+		socksdata[3] =  port	   & 255;
 		socksdata[4] = address[0];
 		socksdata[5] = address[1];
 		socksdata[6] = address[2];
@@ -76,21 +72,22 @@ S::Void S::IO::DriverSOCKS4::Connect(const String &proxy, Int socksPort, const S
 	}
 	else
 	{
-		Int	 hostNameLen = strlen(hostName);
+		const char	*hostNameBytes = hostName.ConvertTo("UTF-8");
+		Int		 hostNameLen   = strlen(hostNameBytes);
 
 		unsigned char	*socksdata = new unsigned char [10 + hostNameLen];
 
 		socksdata[0] = 4;
 		socksdata[1] = 1;
-		socksdata[2] = htons((short) port) % 256;
-		socksdata[3] = htons((short) port) / 256;
+		socksdata[2] = (port >> 8) & 255;
+		socksdata[3] =  port	   & 255;
 		socksdata[4] = 0;
 		socksdata[5] = 0;
 		socksdata[6] = 0;
 		socksdata[7] = 1;
 		socksdata[8] = 0;
 
-		for (Int i = 0; i < hostNameLen; i++) socksdata[9 + i] = hostName[i];
+		for (Int i = 0; i < hostNameLen; i++) socksdata[9 + i] = hostNameBytes[i];
 
 		socksdata[9 + hostNameLen] = 0;
 

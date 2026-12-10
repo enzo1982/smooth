@@ -30,9 +30,11 @@ namespace smooth
 	{
 		namespace Protocols
 		{
-			size_t	 httpHeader(char *, size_t, size_t, void *);
-			size_t	 httpWrite(char *, size_t, size_t, void *);
-			int	 httpProgress(void *, double, double, double, double);
+			size_t		 httpHeader(char *, size_t, size_t, void *);
+			size_t		 httpWrite(char *, size_t, size_t, void *);
+			int		 httpProgress(void *, double, double, double, double);
+
+			static Bool	 httpPerform(CURL *, HTTP *);
 		};
 	};
 };
@@ -334,14 +336,14 @@ S::Int S::Net::Protocols::HTTP::DownloadToFile(const String &fileName)
 	file	= fileName;
 	out	= new IO::OutStream(IO::STREAM_FILE, fileName, IO::OS_REPLACE);
 
-	if (curl_easy_perform(curl) != CURLE_OK) error = True;
-
-	delete out;
+	if (!httpPerform(curl, this)) error = True;
 
 	/* Clean up.
 	 */
-	curl_slist_free_all(headers);
 	curl_easy_cleanup(curl);
+	curl_slist_free_all(headers);
+
+	delete out;
 
 	if (!error) return Success();
 	else	    return Error();
@@ -361,6 +363,82 @@ S::String S::Net::Protocols::HTTP::GetParametersURLEncoded() const
 	}
 
 	return str;
+}
+
+/* Issue a request. Unlike curl_easy_perform, this also stops soon after
+ * a cancel while libcurl connects, as libcurl calls the progress function
+ * then only rarely or not at all. A cancel during the name lookup still
+ * waits for the resolver thread of libcurl.
+ *
+ * This uses curl_multi_wait, not curl_multi_poll, so that a binary
+ * built with new headers still loads with a libcurl older than 7.66.
+ */
+static S::Bool S::Net::Protocols::httpPerform(CURL *curl, HTTP *http)
+{
+#if LIBCURL_VERSION_NUM >= 0x071C00
+	CURLM	*multi	 = curl_multi_init();
+	Bool	 success = False;
+	int	 running = 0;
+
+	if (!multi) return False;
+
+	if (curl_multi_add_handle(multi, curl) != CURLM_OK) { curl_multi_cleanup(multi); return False; }
+
+	while (True)
+	{
+		if (http->doCancelDownload.Call())
+		{
+			/* Removing an unfinished transfer calls the progress
+			 * function once more, which must not happen after a
+			 * cancel.
+			 */
+			curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 1L);
+
+			break;
+		}
+
+		if (curl_multi_perform(multi, &running) != CURLM_OK) break;
+
+		if (running == 0)
+		{
+			/* Get the result of the request.
+			 */
+			int	 messages = 0;
+			CURLMsg	*message  = curl_multi_info_read(multi, &messages);
+
+			success = message != NULL && message->msg == CURLMSG_DONE && message->data.result == CURLE_OK;
+
+			break;
+		}
+
+		/* Wait for activity, but check for a cancel about every
+		 * 100 ms.
+		 */
+		int	 numFds = 0;
+
+		if (curl_multi_wait(multi, NULL, 0, 100, &numFds) != CURLM_OK) break;
+
+		/* Without sockets to wait for, curl_multi_wait can return at
+		 * once, so wait a little here, unless libcurl wants to go on
+		 * at once.
+		 */
+		if (numFds == 0)
+		{
+			long	 timeout = -1;
+
+			if (curl_multi_timeout(multi, &timeout) != CURLM_OK || timeout != 0) System::System::Sleep(timeout > 0 && timeout < 10 ? timeout : 10);
+		}
+	}
+
+	curl_multi_remove_handle(multi, curl);
+	curl_multi_cleanup(multi);
+
+	return success;
+#else
+	/* libcurl before 7.28.0 has no curl_multi_wait.
+	 */
+	return curl_easy_perform(curl) == CURLE_OK;
+#endif
 }
 
 size_t S::Net::Protocols::httpHeader(char *buffer, size_t size, size_t n, void *data)

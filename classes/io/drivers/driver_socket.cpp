@@ -216,6 +216,26 @@ namespace smooth
 					}
 			};
 
+			/* Writing to a closed connection must fail, but not
+			 * raise SIGPIPE. Systems with the socket option
+			 * SO_NOSIGPIPE get it as well, as some of them define
+			 * MSG_NOSIGNAL but ignore it in older versions.
+			 */
+#if defined MSG_NOSIGNAL
+			const int	 sendFlags = MSG_NOSIGNAL;
+#else
+			const int	 sendFlags = 0;
+#endif
+
+			Void DisableSigPipe(unsigned int stream)
+			{
+#if defined SO_NOSIGPIPE
+				int	 noSignal = 1;
+
+				setsockopt(stream, SOL_SOCKET, SO_NOSIGPIPE, &noSignal, sizeof(noSignal));
+#endif
+			}
+
 			/* Check if the last call on a socket only needs to be
 			 * repeated.
 			 */
@@ -410,6 +430,8 @@ unsigned int S::IO::Socket::Open(const Driver *driver, const String &hostName, I
 
 	if (stream == Invalid) return Invalid;
 
+	DisableSigPipe(stream);
+
 	sockaddr_in	 saddr;
 
 	memset(&saddr, 0, sizeof(saddr));
@@ -516,7 +538,7 @@ S::Int S::IO::Socket::Write(const Driver *driver, unsigned int stream, const Uns
 	if (dataSize <= 0)	return 0;
 	if (stream == Invalid)	return -1;
 
-	if (!HasCancel(driver)) return send(stream, (const char *) data, dataSize, 0);
+	if (!HasCancel(driver)) return send(stream, (const char *) data, dataSize, sendFlags);
 
 	/* The socket does not block, so send all bytes here unless the
 	 * caller asked for a non-blocking socket.
@@ -527,7 +549,7 @@ S::Int S::IO::Socket::Write(const Driver *driver, unsigned int stream, const Uns
 	{
 		if (IsCanceled(driver)) return -1;
 
-		int	 bytes = send(stream, (const char *) data + sent, dataSize - sent, 0);
+		int	 bytes = send(stream, (const char *) data + sent, dataSize - sent, sendFlags);
 
 		if (bytes >= 0) { sent += bytes; continue; }
 
@@ -594,6 +616,8 @@ S::IO::DriverSocket::DriverSocket(unsigned int iStream) : Driver()
 	timeout	    = 0;
 
 	Socket::SetCancel(this, NIL);
+
+	DisableSigPipe(stream);
 
 	SetMode(MODE_SOCKET_BLOCKING);
 }
@@ -709,7 +733,7 @@ S::Bool S::IO::DriverSocket::SetMode(Int nm)
 S::Bool S::IO::DriverSocket::SetTimeout(Int nt)
 {
 	if (mode != MODE_SOCKET_BLOCKING) return False;
-	if (timeout < 0)		  return False;
+	if (nt < 0)			  return False;
 
 	timeout = nt;
 

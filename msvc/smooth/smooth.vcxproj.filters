@@ -1292,6 +1292,9 @@
     <ClInclude Include="..\..\classes\i18n\locales\smooth_zh_TW.h">
       <Filter>Quelldateien\classes\i18n\locales</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\classes\io\drivers\socket.h">
+      <Filter>Quelldateien\classes\io\drivers</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\include\smooth.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>

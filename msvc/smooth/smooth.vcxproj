@@ -984,6 +984,7 @@
     <ClInclude Include="..\..\classes\i18n\locales\smooth_vi.h" />
     <ClInclude Include="..\..\classes\i18n\locales\smooth_zh_CN.h" />
     <ClInclude Include="..\..\classes\i18n\locales\smooth_zh_TW.h" />
+    <ClInclude Include="..\..\classes\io\drivers\socket.h" />
     <ClInclude Include="..\..\include\smooth.h" />
     <ClInclude Include="..\..\include\smooth\args.h" />
     <ClInclude Include="..\..\include\smooth\backends\cocoa\backendcocoa.h" />

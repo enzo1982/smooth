@@ -10,112 +10,88 @@
 
 #include <smooth/io/drivers/driver_socks4.h>
 
-#if defined __WIN32__
-#	include <windows.h>
-#else
-#	include <unistd.h>
-#	include <arpa/inet.h>
-#	include <sys/socket.h>
-#	include <netdb.h>
-#	include <netinet/in.h>
-#endif
+#include "socket.h"
+
+#include <string.h>
 
 S::IO::DriverSOCKS4::DriverSOCKS4(const String &proxy, Int socksPort, const String &hostName, Int port) : Driver()
 {
+	Connect(proxy, socksPort, hostName, port, NIL);
+}
+
+S::IO::DriverSOCKS4::DriverSOCKS4(const String &proxy, Int socksPort, const String &hostName, Int port, Callback0<Bool> *cancel) : Driver()
+{
+	Connect(proxy, socksPort, hostName, port, cancel);
+}
+
+S::Void S::IO::DriverSOCKS4::Connect(const String &proxy, Int socksPort, const String &hostName, Int port, Callback0<Bool> *cancel)
+{
 	closeStream = False;
 
-	stream	    = -1;
+	stream	    = Socket::Invalid;
 	size	    = -1;
+
+	Socket::SetCancel(this, cancel);
 
 	if (hostName == NIL || hostName.Length() > 255) { lastError = IO_ERROR_BADPARAM; return; }
 
-	/* Open TCP/IP socket.
+	/* Connect to proxy.
 	 */
-	stream = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+	stream = Socket::Open(this, proxy, socksPort);
 
-	if (stream == (unsigned) (~0)) { lastError = IO_ERROR_UNEXPECTED; return; }
+	if (stream == Socket::Invalid) { lastError = IO_ERROR_UNEXPECTED; return; }
 
 	closeStream = True;
 
-	/* Get proxy and server hostname.
-	 */
-	hostent		*host = gethostbyname(proxy);
-
-	if (host == NIL) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-	/* Connect to proxy.
-	 */
-	sockaddr_in	 saddr;
-
-	saddr.sin_family = AF_INET;
-	saddr.sin_addr	 = *((in_addr *) *host->h_addr_list);
-	saddr.sin_port	 = htons((short) socksPort);
-
-	memset(&saddr.sin_zero, 0, sizeof(saddr.sin_zero));
-
-	if (connect(stream, (sockaddr *) &saddr, sizeof(struct sockaddr)) == -1) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
 	/* Send connect request.
 	 */
-	hostent		*server_hostent = gethostbyname(hostName);
+	unsigned char	 address[4];
+	Bool		 found = Socket::FindAddress(this, hostName, address);
 
-	if (server_hostent != NULL)
+	/* A canceled lookup must not go on with SOCKS4a.
+	 */
+	if (Socket::IsCanceled(this)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+
+	if (found)
 	{
 		unsigned char	*socksdata = new unsigned char [9];
 
 		socksdata[0] = 4;
 		socksdata[1] = 1;
-		socksdata[2] = htons((short) port) % 256;
-		socksdata[3] = htons((short) port) / 256;
-		socksdata[4] = server_hostent->h_addr_list[0][0];
-		socksdata[5] = server_hostent->h_addr_list[0][1];
-		socksdata[6] = server_hostent->h_addr_list[0][2];
-		socksdata[7] = server_hostent->h_addr_list[0][3];
+		socksdata[2] = (port >> 8) & 255;
+		socksdata[3] =  port	   & 255;
+		socksdata[4] = address[0];
+		socksdata[5] = address[1];
+		socksdata[6] = address[2];
+		socksdata[7] = address[3];
 		socksdata[8] = 0;
 
-		if (send(stream, (char *) socksdata, 9, 0) < 9) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-		delete [] socksdata;
-	}
-	else if (inet_addr(hostName) != INADDR_NONE)
-	{
-		unsigned char	*socksdata = new unsigned char [9];
-
-		socksdata[0] = 4;
-		socksdata[1] = 1;
-		socksdata[2] = htons((short) port) % 256;
-		socksdata[3] = htons((short) port) / 256;
-		socksdata[4] = IOGetByte(inet_addr(hostName), 0);
-		socksdata[5] = IOGetByte(inet_addr(hostName), 1);
-		socksdata[6] = IOGetByte(inet_addr(hostName), 2);
-		socksdata[7] = IOGetByte(inet_addr(hostName), 3);
-		socksdata[8] = 0;
-
-		if (send(stream, (char *) socksdata, 9, 0) < 9) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+		if (!Socket::SendAll(this, stream, socksdata, 9)) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
 		delete [] socksdata;
 	}
 	else
 	{
-		Int	 hostNameLen = strlen(hostName);
+		const char	*hostNameBytes = hostName.ConvertTo("UTF-8");
+		Int		 hostNameLen   = strlen(hostNameBytes);
 
 		unsigned char	*socksdata = new unsigned char [10 + hostNameLen];
 
 		socksdata[0] = 4;
 		socksdata[1] = 1;
-		socksdata[2] = htons((short) port) % 256;
-		socksdata[3] = htons((short) port) / 256;
+		socksdata[2] = (port >> 8) & 255;
+		socksdata[3] =  port	   & 255;
 		socksdata[4] = 0;
 		socksdata[5] = 0;
 		socksdata[6] = 0;
 		socksdata[7] = 1;
 		socksdata[8] = 0;
 
-		for (Int i = 0; i < hostNameLen; i++) socksdata[9 + i] = hostName[i];
+		for (Int i = 0; i < hostNameLen; i++) socksdata[9 + i] = hostNameBytes[i];
 
 		socksdata[9 + hostNameLen] = 0;
 
-		if (send(stream, (char *) socksdata, 10 + hostNameLen, 0) < 10 + hostNameLen) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+		if (!Socket::SendAll(this, stream, socksdata, 10 + hostNameLen)) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
 		delete [] socksdata;
 	}
@@ -123,16 +99,8 @@ S::IO::DriverSOCKS4::DriverSOCKS4(const String &proxy, Int socksPort, const Stri
 	/* Receive answer.
 	 */
 	unsigned char	*socksdata = new unsigned char [8];
-	int		 recbytes  = 0;
 
-	while (recbytes != 8)
-	{
-		int	 bytes = recv(stream, (char *) socksdata + recbytes, 8 - recbytes, 0);
-
-		if (bytes <= 0) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-		recbytes += bytes;
-	}
+	if (!Socket::ReceiveAll(this, stream, socksdata, 8)) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
 	/* Check if connect attempt was successful.
 	 */
@@ -144,34 +112,27 @@ S::IO::DriverSOCKS4::DriverSOCKS4(const String &proxy, Int socksPort, const Stri
 S::IO::DriverSOCKS4::~DriverSOCKS4()
 {
 	Close();
+
+	Socket::RemoveCancel(this);
 }
 
 S::Int S::IO::DriverSOCKS4::ReadData(UnsignedByte *data, Int dataSize)
 {
-	if (dataSize <= 0) return 0;
-
-	int	 bytes = recv(stream, (char *) data, dataSize, 0);
-
-	if (bytes <= 0) return -1;
-	else		return bytes;
+	return Socket::Read(this, stream, data, dataSize);
 }
 
 S::Int S::IO::DriverSOCKS4::WriteData(const UnsignedByte *data, Int dataSize)
 {
-	if (dataSize <= 0) return 0;
-
-	return send(stream, (const char *) data, dataSize, 0);
+	return Socket::Write(this, stream, data, dataSize);
 }
 
 S::Bool S::IO::DriverSOCKS4::Close()
 {
-#if defined __WIN32__
-	if (!closeStream || closesocket(stream) != 0) return False;
-#else
-	if (!closeStream || close(stream)	!= 0) return False;
-#endif
+	if (!closeStream || !Socket::Close(stream)) return False;
 
 	closeStream = False;
+
+	stream	    = Socket::Invalid;
 
 	return True;
 }

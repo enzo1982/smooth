@@ -148,6 +148,22 @@ S::Int S::I18n::Translator::SelectUserDefaultLanguage()
 		if (ActivateLanguage(String(appPrefix).Append("_").Append(code.Head(code.Find("_"))).Append(code.Contains("@") ? code.Tail(code.Length() - code.Find("@")) : "").Append(".xml")) == Success()) return Success();
 	}
 
+	/* If failed, try Latin American Spanish for Spanish speaking countries in the Americas.
+	 */
+	if (code.StartsWith("es_"))
+	{
+		static const char	*countries[] = { "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "GT", "HN", "MX", "NI", "PA", "PE", "PR", "PY", "SV", "US", "UY", "VE", NIL };
+
+		String	 country = code.Tail(code.Length() - 3);
+
+		if (country.Contains("@")) country = country.Head(country.Find("@"));
+
+		for (Int i = 0; countries[i] != NIL; i++)
+		{
+			if (country == countries[i] && ActivateLanguage(String(appPrefix).Append("_es_419.xml")) == Success()) return Success();
+		}
+	}
+
 	/* If failed, try the base language code if applicable.
 	 */
 	if (code.Contains("_"))

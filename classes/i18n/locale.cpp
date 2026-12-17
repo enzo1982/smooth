@@ -13,6 +13,18 @@
 
 #ifdef __WIN32__
 #	include <windows.h>
+
+#	ifndef SUBLANG_SPANISH_US
+#		define SUBLANG_SPANISH_US 0x15
+#	endif
+
+#	ifndef SUBLANG_SPANISH_LATIN_AMERICA
+#		define SUBLANG_SPANISH_LATIN_AMERICA 0x16
+#	endif
+
+#	ifndef SUBLANG_SPANISH_CUBA
+#		define SUBLANG_SPANISH_CUBA 0x17
+#	endif
 #else
 #	include <stdio.h>
 #	include <stdlib.h>
@@ -166,6 +178,9 @@ S::String S::I18n::Locale::GetUserDefaultLanguageCode()
 							else if (SUBLANGID(langid) == SUBLANG_SPANISH_PUERTO_RICO)	  code = "es_PR";
 							else if (SUBLANGID(langid) == SUBLANG_SPANISH_URUGUAY)		  code = "es_UY";
 							else if (SUBLANGID(langid) == SUBLANG_SPANISH_VENEZUELA)	  code = "es_VE";
+							else if (SUBLANGID(langid) == SUBLANG_SPANISH_US)		  code = "es_US";
+							else if (SUBLANGID(langid) == SUBLANG_SPANISH_LATIN_AMERICA)	  code = "es_419";
+							else if (SUBLANGID(langid) == SUBLANG_SPANISH_CUBA)		  code = "es_CU";
 							break;
 		case LANG_SWAHILI:	code = "sw";	break;
 		case LANG_SWEDISH:	code = "sv";	break;

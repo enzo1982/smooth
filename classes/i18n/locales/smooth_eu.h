@@ -41,7 +41,7 @@ static const char *smooth_eu =
 										\
 	     <entry string=\"Backspace\">Atzera-tekla</entry>			\
 	     <entry string=\"Tab\">Tab</entry>					\
-	     <entry string=\"Return\">Itzuli</entry>				\
+	     <entry string=\"Return\">Sartu</entry>				\
 	     <entry string=\"Esc\">Ihes</entry>					\
 	     <entry string=\"Space\">Zuriunea</entry>				\
 	     <entry string=\"PgUp\">OrriGora</entry>				\

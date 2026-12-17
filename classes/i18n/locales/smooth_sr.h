@@ -24,7 +24,7 @@ static const char *smooth_sr =
 	   <data>									\
 	     <entry string=\"0123456789.,3;0\">0123456789,.3;0</entry>			\
 											\
-	     <entry string=\"OK\">Prihvati</entry>					\
+	     <entry string=\"OK\">U redu</entry>					\
 	     <entry string=\"Cancel\">Otkaži</entry>					\
 	     <entry string=\"Yes\">Da</entry>						\
 	     <entry string=\"No\">Ne</entry>						\
@@ -35,15 +35,28 @@ static const char *smooth_sr =
 	     <entry string=\"Undo\">Opozovi</entry>					\
 	     <entry string=\"Cut\">Iseci</entry>					\
 	     <entry string=\"Copy\">Kopiraj</entry>					\
-	     <entry string=\"Paste\">Prenesi</entry>					\
+	     <entry string=\"Paste\">Nalepi</entry>					\
 	     <entry string=\"Clear\">Očisti</entry>					\
 	     <entry string=\"Select all\">Izaberi sve</entry>				\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">Razmak</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Levo</entry>					\
 	     <entry string=\"Up\">Gore</entry>						\
 	     <entry string=\"Right\">Desno</entry>					\
 	     <entry string=\"Down\">Dole</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Otvori fajl</entry>				\
 	     <entry string=\"Save file\">Sačuvaj fajl</entry>				\

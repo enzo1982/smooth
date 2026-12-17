@@ -37,6 +37,25 @@ static const char *smooth_he =
 	     <entry string=\"Clear\">נקה</entry>				\
 	     <entry string=\"Select all\">בחר הכל</entry>			\
 										\
+	     <entry string=\"Backspace\">Backspace</entry>			\
+	     <entry string=\"Tab\">Tab</entry>					\
+	     <entry string=\"Return\">Enter</entry>				\
+	     <entry string=\"Esc\">Esc</entry>					\
+	     <entry string=\"Space\">רווח</entry>				\
+	     <entry string=\"PgUp\">PgUp</entry>				\
+	     <entry string=\"PgDown\">PgDn</entry>				\
+	     <entry string=\"End\">End</entry>					\
+	     <entry string=\"Home\">Home</entry>				\
+	     <entry string=\"Left\">שמאלה</entry>				\
+	     <entry string=\"Up\">למעלה</entry>					\
+	     <entry string=\"Right\">ימינה</entry>				\
+	     <entry string=\"Down\">למטה</entry>				\
+	     <entry string=\"Ins\">Ins</entry>					\
+	     <entry string=\"Del\">Del</entry>					\
+	     <entry string=\"Ctrl\">Ctrl</entry>				\
+	     <entry string=\"Alt\">Alt</entry>					\
+	     <entry string=\"Shift\">Shift</entry>				\
+										\
 	     <entry string=\"Open file\">פתיחת קובץ</entry>			\
 	     <entry string=\"Save file\">שמירת קובץ</entry>			\
 	     <entry string=\"Save file as\">שמירת קובץ בשם</entry>		\

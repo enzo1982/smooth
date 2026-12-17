@@ -32,7 +32,7 @@ static const char *smooth_ar =
 	     <entry string=\"Yes\">نعم</entry>							\
 	     <entry string=\"No\">لا</entry>							\
 	     <entry string=\"Retry\">أعِد المحاولة</entry>					\
-	     <entry string=\"Abort\">أجهض</entry>						\
+	     <entry string=\"Abort\">إحباط</entry>						\
 	     <entry string=\"Ignore\">تجاهل</entry>						\
 												\
 	     <entry string=\"Undo\">تراجع</entry>						\
@@ -42,14 +42,33 @@ static const char *smooth_ar =
 	     <entry string=\"Clear\">محو</entry>						\
 	     <entry string=\"Select all\">اختر الكل</entry>					\
 												\
+	     <entry string=\"Backspace\">Backspace</entry>					\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
+	     <entry string=\"Space\">مسافة</entry>						\
+	     <entry string=\"PgUp\">PgUp</entry>						\
+	     <entry string=\"PgDown\">PgDn</entry>						\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
+	     <entry string=\"Left\">يسار</entry>						\
+	     <entry string=\"Up\">أعلى</entry>							\
+	     <entry string=\"Right\">يمين</entry>						\
+	     <entry string=\"Down\">أسفل</entry>						\
+	     <entry string=\"Ins\">Ins</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Shift</entry>						\
+												\
 	     <entry string=\"Open file\">افتح ملف</entry>					\
 	     <entry string=\"Save file\">احفظ ملف</entry>					\
-	     <entry string=\"Save file as\">احفظ ملف ك‍</entry>					\
+	     <entry string=\"Save file as\">احفظ الملف باسم</entry>				\
 	     <entry string=\"Select directory\">اختر مجلد</entry>				\
 	     <entry string=\"Select font\">اختر الخط</entry>					\
 												\
 	     <entry string=\"Color selection\">اختر لون</entry>					\
-	     <entry string=\"HTML code\">الكود</entry>						\
+	     <entry string=\"HTML code\">رمز HTML</entry>					\
 												\
 	     <entry string=\"Tip of the day\">تلميحة اليوم</entry>				\
 	     <entry string=\"Did you know...\">هل تعلم أن...</entry>				\

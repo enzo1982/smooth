@@ -37,6 +37,25 @@ static const char *smooth_zh_HK =
 	     <entry string=\"Clear\">清除</entry>					\
 	     <entry string=\"Select all\">全選</entry>					\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
+	     <entry string=\"Space\">空白鍵</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
+	     <entry string=\"Left\">左</entry>						\
+	     <entry string=\"Up\">上</entry>						\
+	     <entry string=\"Right\">右</entry>						\
+	     <entry string=\"Down\">下</entry>						\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
+											\
 	     <entry string=\"Open file\">開啟檔案</entry>					\
 	     <entry string=\"Save file\">儲存檔案</entry>					\
 	     <entry string=\"Save file as\">另存新檔</entry>				\
@@ -47,7 +66,7 @@ static const char *smooth_zh_HK =
 	     <entry string=\"HTML code\">HTML代碼</entry>				\
 											\
 	     <entry string=\"Tip of the day\">每日提示</entry>				\
-	     <entry string=\"Did you know...\">提示</entry>				\
+	     <entry string=\"Did you know...\">您知道嗎...</entry>				\
 	     <entry string=\"Show tips on startup\">啟動時顯示本提示</entry>		\
 	     <entry string=\"Next tip\">下一個</entry>					\
 	   </data>									\

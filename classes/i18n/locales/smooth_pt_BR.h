@@ -29,7 +29,7 @@ static const char *smooth_pt_BR =
 	     <entry string=\"Yes\">Sim</entry>							\
 	     <entry string=\"No\">Não</entry>							\
 	     <entry string=\"Retry\">Repetir</entry>						\
-	     <entry string=\"Abort\">Cancelar</entry>						\
+	     <entry string=\"Abort\">Anular</entry>						\
 	     <entry string=\"Ignore\">Ignorar</entry>						\
 												\
 	     <entry string=\"Undo\">Desfazer</entry>						\
@@ -39,11 +39,24 @@ static const char *smooth_pt_BR =
 	     <entry string=\"Clear\">Limpar</entry>						\
 	     <entry string=\"Select all\">Selecionar tudo</entry>				\
 												\
+	     <entry string=\"Backspace\">Backspace</entry>					\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
 	     <entry string=\"Space\">Espaço</entry>						\
+	     <entry string=\"PgUp\">PgUp</entry>						\
+	     <entry string=\"PgDown\">PgDn</entry>						\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
 	     <entry string=\"Left\">Esquerda</entry>						\
 	     <entry string=\"Up\">Acima</entry>							\
 	     <entry string=\"Right\">Direita</entry>						\
 	     <entry string=\"Down\">Abaixo</entry>						\
+	     <entry string=\"Ins\">Ins</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Shift</entry>						\
 												\
 	     <entry string=\"Open file\">Abrir arquivo</entry>					\
 	     <entry string=\"Save file\">Salvar arquivo</entry>					\

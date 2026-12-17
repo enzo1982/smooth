@@ -67,7 +67,7 @@ static const char *smooth_it =
 	     <entry string=\"Color selection\">Selezione colore</entry>				\
 	     <entry string=\"HTML code\">Codice HTML</entry>					\
 												\
-	     <entry string=\"Tip of the day\">Suggerimenti</entry>				\
+	     <entry string=\"Tip of the day\">Suggerimento del giorno</entry>			\
 	     <entry string=\"Did you know...\">Non tutti sanno che...</entry>			\
 	     <entry string=\"Show tips on startup\">Mostra suggerimenti all'avvio</entry>	\
 	     <entry string=\"Next tip\">Successivo</entry>					\

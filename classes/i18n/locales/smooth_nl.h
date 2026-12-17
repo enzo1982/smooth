@@ -39,11 +39,24 @@ static const char *smooth_nl =
 	     <entry string=\"Clear\">Wissen</entry>						\
 	     <entry string=\"Select all\">Alles selecteren</entry>				\
 												\
+	     <entry string=\"Backspace\">Backspace</entry>					\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
 	     <entry string=\"Space\">Spatie</entry>						\
+	     <entry string=\"PgUp\">PgUp</entry>						\
+	     <entry string=\"PgDown\">PgDn</entry>						\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
 	     <entry string=\"Left\">Links</entry>						\
 	     <entry string=\"Up\">Omhoog</entry>						\
 	     <entry string=\"Right\">Rechts</entry>						\
 	     <entry string=\"Down\">Omlaag</entry>						\
+	     <entry string=\"Ins\">Ins</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Shift</entry>						\
 												\
 	     <entry string=\"Open file\">Bestand openen</entry>					\
 	     <entry string=\"Save file\">Bestand opslaan</entry>				\

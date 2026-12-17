@@ -37,21 +37,34 @@ static const char *smooth_pt =
 	     <entry string=\"Copy\">Copiar</entry>					\
 	     <entry string=\"Paste\">Colar</entry>					\
 	     <entry string=\"Clear\">Limpar</entry>					\
-	     <entry string=\"Select all\">Seleccionar tudo</entry>			\
+	     <entry string=\"Select all\">Selecionar tudo</entry>			\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">Espaço</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Esquerda</entry>					\
-	     <entry string=\"Up\">Cima</entry>						\
+	     <entry string=\"Up\">Para cima</entry>					\
 	     <entry string=\"Right\">Direita</entry>					\
-	     <entry string=\"Down\">Baixo</entry>					\
+	     <entry string=\"Down\">Para baixo</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Abrir um ficheiro</entry>			\
 	     <entry string=\"Save file\">Gravar o ficheiro</entry>			\
 	     <entry string=\"Save file as\">Gravar o ficheiro como</entry>		\
-	     <entry string=\"Select directory\">Seleccionar a pasta</entry>		\
-	     <entry string=\"Select font\">Seleccione o tipo de letra</entry>		\
+	     <entry string=\"Select directory\">Selecionar a pasta</entry>		\
+	     <entry string=\"Select font\">Selecionar o tipo de letra</entry>		\
 											\
-	     <entry string=\"Color selection\">Seleccionar a cor</entry>		\
+	     <entry string=\"Color selection\">Selecionar a cor</entry>			\
 	     <entry string=\"HTML code\">Código HTML</entry>				\
 											\
 	     <entry string=\"Tip of the day\">Dica do dia</entry>			\

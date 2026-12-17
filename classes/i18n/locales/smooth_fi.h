@@ -40,11 +40,23 @@ static const char *smooth_fi =
 	     <entry string=\"Select all\">Valitse kaikki</entry>				\
 												\
 	     <entry string=\"Backspace\">Askelpalautin</entry>					\
+	     <entry string=\"Tab\">Sarkain</entry>						\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
 	     <entry string=\"Space\">Välilyönti</entry>						\
+	     <entry string=\"PgUp\">PgUp</entry>						\
+	     <entry string=\"PgDown\">PgDn</entry>						\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
 	     <entry string=\"Left\">Vasen</entry>						\
 	     <entry string=\"Up\">Ylös</entry>							\
 	     <entry string=\"Right\">Oikea</entry>						\
 	     <entry string=\"Down\">Alas</entry>						\
+	     <entry string=\"Ins\">Ins</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Vaihto</entry>						\
 												\
 	     <entry string=\"Open file\">Avaa tiedosto</entry>					\
 	     <entry string=\"Save file\">Tallenna tiedosto</entry>				\
@@ -57,7 +69,7 @@ static const char *smooth_fi =
 												\
 	     <entry string=\"Tip of the day\">Päivän vihje</entry>				\
 	     <entry string=\"Did you know...\">Tiesitkö...</entry>				\
-	     <entry string=\"Show tips on startup\">Näytä vihjeet käynnistyksen jälkeen</entry>	\
+	     <entry string=\"Show tips on startup\">Näytä vihjeet käynnistettäessä</entry>	\
 	     <entry string=\"Next tip\">Seuraava</entry>					\
 	   </data>										\
 	 </LangFile>";

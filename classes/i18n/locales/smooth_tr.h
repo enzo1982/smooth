@@ -39,14 +39,24 @@ static const char *smooth_tr =
 	     <entry string=\"Clear\">Temizle</entry>						\
 	     <entry string=\"Select all\">Hepsini seç</entry>					\
 												\
-	     <entry string=\"Backspace\">Sil</entry>						\
+	     <entry string=\"Backspace\">Backspace</entry>					\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
 	     <entry string=\"Space\">Boşluk</entry>						\
+	     <entry string=\"PgUp\">PgUp</entry>						\
+	     <entry string=\"PgDown\">PgDn</entry>						\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
 	     <entry string=\"Left\">Sol</entry>							\
 	     <entry string=\"Up\">Yukarı</entry>						\
 	     <entry string=\"Right\">Sağ</entry>						\
 	     <entry string=\"Down\">Aşağı</entry>						\
 	     <entry string=\"Ins\">Ins</entry>							\
-	     <entry string=\"Del\">Sil</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Shift</entry>						\
 												\
 	     <entry string=\"Open file\">Dosya aç</entry>					\
 	     <entry string=\"Save file\">Dosyayı kaydet</entry>					\
@@ -60,7 +70,7 @@ static const char *smooth_tr =
 	     <entry string=\"Tip of the day\">Günün İpucu</entry>				\
 	     <entry string=\"Did you know...\">Biliyor muydunuz...</entry>			\
 	     <entry string=\"Show tips on startup\">Başlangıçta ipuçlarını göster</entry>	\
-	     <entry string=\"Next tip\">İleri</entry>						\
+	     <entry string=\"Next tip\">Sonraki ipucu</entry>					\
 	   </data>										\
 	 </LangFile>";
 

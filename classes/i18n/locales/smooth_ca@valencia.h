@@ -24,7 +24,7 @@ static const char *smooth_ca_valencia =
 	   <data>									\
 	     <entry string=\"0123456789.,3;0\">0123456789,.3;0</entry>			\
 											\
-	     <entry string=\"OK\">Bé</entry>						\
+	     <entry string=\"OK\">D'acord</entry>					\
 	     <entry string=\"Cancel\">Cancel·la</entry>					\
 	     <entry string=\"Yes\">Sí</entry>						\
 	     <entry string=\"No\">No</entry>						\
@@ -58,7 +58,7 @@ static const char *smooth_ca_valencia =
 	     <entry string=\"Alt\">Alt</entry>						\
 	     <entry string=\"Shift\">Maj</entry>					\
 											\
-	     <entry string=\"Open file\">Obri fitxer</entry>				\
+	     <entry string=\"Open file\">Obri un fitxer</entry>				\
 	     <entry string=\"Save file\">Guarda el fitxer</entry>			\
 	     <entry string=\"Save file as\">Guarda el fitxer com a</entry>		\
 	     <entry string=\"Select directory\">Selecció de carpeta</entry>		\
@@ -67,10 +67,10 @@ static const char *smooth_ca_valencia =
 	     <entry string=\"Color selection\">Selecció de color</entry>		\
 	     <entry string=\"HTML code\">Codi HTML</entry>				\
 											\
-	     <entry string=\"Tip of the day\">Pista del dia</entry>			\
+	     <entry string=\"Tip of the day\">Consell del dia</entry>			\
 	     <entry string=\"Did you know...\">Sabíeu que...</entry>			\
-	     <entry string=\"Show tips on startup\">Mostra pistes en engegar</entry>	\
-	     <entry string=\"Next tip\">Següent</entry>					\
+	     <entry string=\"Show tips on startup\">Mostra consells en iniciar</entry>	\
+	     <entry string=\"Next tip\">Consell següent</entry>				\
 	   </data>									\
 	 </LangFile>";
 

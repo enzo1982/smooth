@@ -26,27 +26,40 @@ static const char *smooth_th =
 	     <entry string=\"Cancel\">ยกเลิก</entry>				\
 	     <entry string=\"Yes\">ใช่</entry>					\
 	     <entry string=\"No\">ไม่ใช่</entry>					\
-	     <entry string=\"Retry\">ลองใหม</entry>				\
-	     <entry string=\"Abort\">เลิกทำ</entry>				\
+	     <entry string=\"Retry\">ลองใหม่</entry>				\
+	     <entry string=\"Abort\">ยุติ</entry>				\
 	     <entry string=\"Ignore\">ไม่สนใจ</entry>				\
 										\
-	     <entry string=\"Undo\">เลิกท</entry>					\
+	     <entry string=\"Undo\">เลิกทำ</entry>				\
 	     <entry string=\"Cut\">ตัด</entry>					\
 	     <entry string=\"Copy\">คัดลอก</entry>				\
 	     <entry string=\"Paste\">วาง</entry>					\
 	     <entry string=\"Clear\">ล้าง</entry>					\
 	     <entry string=\"Select all\">เลือกทั้งหมด</entry>			\
 										\
+	     <entry string=\"Backspace\">Backspace</entry>			\
+	     <entry string=\"Tab\">Tab</entry>					\
+	     <entry string=\"Return\">Enter</entry>				\
+	     <entry string=\"Esc\">Esc</entry>					\
 	     <entry string=\"Space\">เคาะวรรค</entry>				\
+	     <entry string=\"PgUp\">PgUp</entry>				\
+	     <entry string=\"PgDown\">PgDn</entry>				\
+	     <entry string=\"End\">End</entry>					\
+	     <entry string=\"Home\">Home</entry>				\
 	     <entry string=\"Left\">ซ้าย</entry>					\
 	     <entry string=\"Up\">ขึ้น</entry>					\
 	     <entry string=\"Right\">ขวา</entry>					\
 	     <entry string=\"Down\">ลง</entry>					\
+	     <entry string=\"Ins\">Ins</entry>					\
+	     <entry string=\"Del\">Del</entry>					\
+	     <entry string=\"Ctrl\">Ctrl</entry>				\
+	     <entry string=\"Alt\">Alt</entry>					\
+	     <entry string=\"Shift\">Shift</entry>				\
 										\
 	     <entry string=\"Open file\">เปิดแฟ้ม</entry>				\
 	     <entry string=\"Save file\">บันทึกแฟ้ม</entry>				\
 	     <entry string=\"Save file as\">บันทึกแฟ้มเป็น</entry>			\
-	     <entry string=\"Select directory\">เลือกโฟลเดอร</entry>		\
+	     <entry string=\"Select directory\">เลือกโฟลเดอร์</entry>		\
 	     <entry string=\"Select font\">เลือกแบบอักษร</entry>			\
 										\
 	     <entry string=\"Color selection\">เลือกสี</entry>			\

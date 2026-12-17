@@ -39,6 +39,25 @@ static const char *smooth_bg =
 	     <entry string=\"Clear\">Изчистване</entry>					\
 	     <entry string=\"Select all\">Маркиране на всичко</entry>			\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
+	     <entry string=\"Space\">Интервал</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
+	     <entry string=\"Left\">Наляво</entry>					\
+	     <entry string=\"Up\">Нагоре</entry>					\
+	     <entry string=\"Right\">Надясно</entry>					\
+	     <entry string=\"Down\">Надолу</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
+											\
 	     <entry string=\"Open file\">Отваряне на файл</entry>			\
 	     <entry string=\"Save file\">Запис на файл</entry>				\
 	     <entry string=\"Save file as\">Запис на файл като</entry>			\

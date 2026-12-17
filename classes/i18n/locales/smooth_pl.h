@@ -40,13 +40,23 @@ static const char *smooth_pl =
 	     <entry string=\"Select all\">Zaznacz wszystko</entry>				\
 												\
 	     <entry string=\"Backspace\">Cofnięcie</entry>					\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
 	     <entry string=\"Space\">Spacja</entry>						\
 	     <entry string=\"PgUp\">Strona w górę</entry>					\
 	     <entry string=\"PgDown\">Strona w dół</entry>					\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
 	     <entry string=\"Left\">W lewo</entry>						\
 	     <entry string=\"Up\">W górę</entry>						\
 	     <entry string=\"Right\">W prawo</entry>						\
 	     <entry string=\"Down\">W dół</entry>						\
+	     <entry string=\"Ins\">Ins</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Shift</entry>						\
 												\
 	     <entry string=\"Open file\">Otwórz plik</entry>					\
 	     <entry string=\"Save file\">Zapisz plik</entry>					\

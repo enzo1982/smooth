@@ -39,11 +39,24 @@ static const char *smooth_et =
 	     <entry string=\"Clear\">Puhasta</entry>					\
 	     <entry string=\"Select all\">Vali kõik</entry>				\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">Tühik</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Nool vasakule</entry>				\
 	     <entry string=\"Up\">Nool üles</entry>					\
 	     <entry string=\"Right\">Nool paremale</entry>				\
 	     <entry string=\"Down\">Nool alla</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Faili avamine</entry>				\
 	     <entry string=\"Save file\">Faili salvestamine</entry>			\

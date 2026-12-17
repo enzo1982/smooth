@@ -24,38 +24,38 @@ static const char *smooth_hi =
 	   <data>								\
 	     <entry string=\"0123456789.,3;0\">0123456789.,3;2;0</entry>	\
 										\
-	     <entry string=\"OK\">ठीक</entry>					\
-	     <entry string=\"Cancel\">रद्द कर</entry>				\
-	     <entry string=\"Yes\">ह</entry>					\
-	     <entry string=\"No\">नह</entry>					\
+	     <entry string=\"OK\">ठीक है</entry>				\
+	     <entry string=\"Cancel\">रद्द करें</entry>				\
+	     <entry string=\"Yes\">हाँ</entry>					\
+	     <entry string=\"No\">नहीं</entry>					\
 	     <entry string=\"Retry\">फिर कोशिश करें</entry>			\
 	     <entry string=\"Abort\">छोड़ें</entry>				\
 	     <entry string=\"Ignore\">नज़रअंदाज़ करें</entry>			\
 										\
 	     <entry string=\"Undo\">पहले जैसा</entry>				\
-	     <entry string=\"Cut\">काट</entry>					\
-	     <entry string=\"Copy\">नक़ल</entry>					\
-	     <entry string=\"Paste\">चिपकाए</entry>				\
+	     <entry string=\"Cut\">काटें</entry>				\
+	     <entry string=\"Copy\">कॉपी करें</entry>				\
+	     <entry string=\"Paste\">चिपकाएँ</entry>				\
 	     <entry string=\"Clear\">साफ करें</entry>				\
 	     <entry string=\"Select all\">सभी का चयन करें</entry>			\
 										\
 	     <entry string=\"Backspace\">बैकस्पेस</entry>				\
 	     <entry string=\"Tab\">टैब</entry>					\
-	     <entry string=\"Return\">रिटर</entry>				\
+	     <entry string=\"Return\">रिटर्न</entry>				\
 	     <entry string=\"Esc\">एस्केप</entry>					\
 	     <entry string=\"Space\">स्पेस</entry>				\
 	     <entry string=\"PgUp\">पेज-अप</entry>				\
 	     <entry string=\"PgDown\">पेज-डाउन</entry>				\
-	     <entry string=\"End\">एण</entry>					\
+	     <entry string=\"End\">एंड</entry>					\
 	     <entry string=\"Home\">होम</entry>					\
 	     <entry string=\"Left\">बायाँ</entry>					\
 	     <entry string=\"Up\">ऊपर</entry>					\
-	     <entry string=\"Right\">दाय</entry>					\
-	     <entry string=\"Down\">नीच</entry>					\
+	     <entry string=\"Right\">दायाँ</entry>				\
+	     <entry string=\"Down\">नीचे</entry>				\
 	     <entry string=\"Ins\">इंसर्ट</entry>					\
 	     <entry string=\"Del\">डिलीट</entry>					\
 	     <entry string=\"Ctrl\">कंट्रोल</entry>				\
-	     <entry string=\"Alt\">ऑल</entry>					\
+	     <entry string=\"Alt\">ऑल्ट</entry>					\
 	     <entry string=\"Shift\">शिफ्ट</entry>				\
 										\
 	     <entry string=\"Open file\">फ़ाइल खोलें</entry>			\

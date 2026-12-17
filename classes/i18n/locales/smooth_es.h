@@ -40,7 +40,7 @@ static const char *smooth_es =
 	     <entry string=\"Select all\">Seleccionar todo</entry>				\
 												\
 	     <entry string=\"Backspace\">Retroceso</entry>					\
-	     <entry string=\"Tab\">Tabulador</entry>						\
+	     <entry string=\"Tab\">Tab</entry>							\
 	     <entry string=\"Return\">Intro</entry>						\
 	     <entry string=\"Esc\">Esc</entry>							\
 	     <entry string=\"Space\">Espacio</entry>						\
@@ -56,7 +56,7 @@ static const char *smooth_es =
 	     <entry string=\"Del\">Supr</entry>							\
 	     <entry string=\"Ctrl\">Ctrl</entry>						\
 	     <entry string=\"Alt\">Alt</entry>							\
-	     <entry string=\"Shift\">Mayúsculas</entry>						\
+	     <entry string=\"Shift\">Mayús</entry>						\
 												\
 	     <entry string=\"Open file\">Abrir archivo</entry>					\
 	     <entry string=\"Save file\">Guardar archivo</entry>				\
@@ -68,7 +68,7 @@ static const char *smooth_es =
 	     <entry string=\"HTML code\">Código HTML</entry>					\
 												\
 	     <entry string=\"Tip of the day\">Sugerencia del día</entry>			\
-	     <entry string=\"Did you know...\">Sabía...</entry>					\
+	     <entry string=\"Did you know...\">¿Sabía que...</entry>				\
 	     <entry string=\"Show tips on startup\">Mostrar sugerencias al inicio</entry>	\
 	     <entry string=\"Next tip\">Siguiente</entry>					\
 	   </data>										\

@@ -27,7 +27,7 @@ static const char *smooth_zh_CN =
 	     <entry string=\"Yes\">是</entry>						\
 	     <entry string=\"No\">否</entry>						\
 	     <entry string=\"Retry\">重试</entry>					\
-	     <entry string=\"Abort\">退出</entry>					\
+	     <entry string=\"Abort\">中止</entry>						\
 	     <entry string=\"Ignore\">忽略</entry>					\
 											\
 	     <entry string=\"Undo\">撤消</entry>						\
@@ -37,7 +37,24 @@ static const char *smooth_zh_CN =
 	     <entry string=\"Clear\">清除</entry>					\
 	     <entry string=\"Select all\">全部选中</entry>				\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">空格</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
+	     <entry string=\"Left\">左</entry>						\
+	     <entry string=\"Up\">上</entry>						\
+	     <entry string=\"Right\">右</entry>						\
+	     <entry string=\"Down\">下</entry>						\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">打开文件</entry>					\
 	     <entry string=\"Save file\">保存文件</entry>					\

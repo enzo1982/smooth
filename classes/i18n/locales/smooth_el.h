@@ -28,7 +28,7 @@ static const char *smooth_el =
 	     <entry string=\"Cancel\">Ακύρωση</entry>					\
 	     <entry string=\"Yes\">Ναι</entry>						\
 	     <entry string=\"No\">Όχι</entry>						\
-	     <entry string=\"Retry\">Προσπάθεια ξανά</entry>				\
+	     <entry string=\"Retry\">Επανάληψη</entry>					\
 	     <entry string=\"Abort\">Εγκατάλειψη</entry>				\
 	     <entry string=\"Ignore\">Παράβλεψη</entry>					\
 											\
@@ -39,10 +39,24 @@ static const char *smooth_el =
 	     <entry string=\"Clear\">Καθαρισμός</entry>					\
 	     <entry string=\"Select all\">Επιλογή όλων</entry>				\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
+	     <entry string=\"Space\">Διάστημα</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Αριστερά</entry>					\
 	     <entry string=\"Up\">Πάνω</entry>						\
 	     <entry string=\"Right\">Δεξιά</entry>					\
 	     <entry string=\"Down\">Κάτω</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Άνοιγμα αρχείου</entry>			\
 	     <entry string=\"Save file\">Αποθήκευση αρχείου</entry>			\
@@ -51,7 +65,7 @@ static const char *smooth_el =
 	     <entry string=\"Select font\">Επιλογή γραμματοσειράς</entry>		\
 											\
 	     <entry string=\"Color selection\">Επιλέξτε χρώμα</entry>			\
-	     <entry string=\"HTML code\">HTML κώδικα</entry>				\
+	     <entry string=\"HTML code\">Κώδικας HTML</entry>				\
 											\
 	     <entry string=\"Tip of the day\">Συμβουλή της ημέρας</entry>		\
 	     <entry string=\"Did you know...\">Ξέρατε...</entry>			\

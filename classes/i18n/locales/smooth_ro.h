@@ -32,23 +32,36 @@ static const char *smooth_ro =
 	     <entry string=\"Abort\">Anulare</entry>						\
 	     <entry string=\"Ignore\">Ignorare</entry>						\
 												\
-	     <entry string=\"Undo\">Des-face</entry>						\
+	     <entry string=\"Undo\">Anulează</entry>						\
 	     <entry string=\"Cut\">Taie</entry>							\
 	     <entry string=\"Copy\">Copiază</entry>						\
-	     <entry string=\"Paste\">Lipeşte</entry>						\
-	     <entry string=\"Clear\">Şterge</entry>						\
+	     <entry string=\"Paste\">Lipește</entry>						\
+	     <entry string=\"Clear\">Șterge</entry>						\
 	     <entry string=\"Select all\">Selectează tot</entry>				\
 												\
-	     <entry string=\"Space\">Spaţiu</entry>						\
-	     <entry string=\"Left\">Stînga</entry>						\
+	     <entry string=\"Backspace\">Backspace</entry>					\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
+	     <entry string=\"Space\">Spațiu</entry>						\
+	     <entry string=\"PgUp\">PgUp</entry>						\
+	     <entry string=\"PgDown\">PgDn</entry>						\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
+	     <entry string=\"Left\">Stânga</entry>						\
 	     <entry string=\"Up\">Sus</entry>							\
 	     <entry string=\"Right\">Dreapta</entry>						\
 	     <entry string=\"Down\">Jos</entry>							\
+	     <entry string=\"Ins\">Ins</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Shift</entry>						\
 												\
 	     <entry string=\"Open file\">Deschide fișierul</entry>				\
 	     <entry string=\"Save file\">Salvează fișierul</entry>				\
 	     <entry string=\"Save file as\">Salvează fișierul ca</entry>			\
-	     <entry string=\"Select directory\">Selectare culoare</entry>			\
+	     <entry string=\"Select directory\">Selectare dosar</entry>				\
 	     <entry string=\"Select font\">Selectare font</entry>				\
 												\
 	     <entry string=\"Color selection\">Selectare culoare</entry>			\

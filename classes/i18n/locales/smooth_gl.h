@@ -40,6 +40,9 @@ static const char *smooth_gl =
 	     <entry string=\"Select all\">Seleccionar todo</entry>				\
 												\
 	     <entry string=\"Backspace\">Borrar</entry>						\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Intro</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
 	     <entry string=\"Space\">Espacio</entry>						\
 	     <entry string=\"PgUp\">Re. Páx</entry>						\
 	     <entry string=\"PgDown\">Av. Páx</entry>						\
@@ -51,6 +54,9 @@ static const char *smooth_gl =
 	     <entry string=\"Down\">Abaixo</entry>						\
 	     <entry string=\"Ins\">Insert</entry>						\
 	     <entry string=\"Del\">Supr</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Maiús</entry>						\
 												\
 	     <entry string=\"Open file\">Abrir un ficheiro</entry>				\
 	     <entry string=\"Save file\">Gardar o ficheiro</entry>				\

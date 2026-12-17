@@ -37,10 +37,24 @@ static const char *smooth_ja =
 	     <entry string=\"Clear\">クリア</entry>				\
 	     <entry string=\"Select all\">すべて選択</entry>			\
 										\
+	     <entry string=\"Backspace\">Backspace</entry>			\
+	     <entry string=\"Tab\">Tab</entry>					\
+	     <entry string=\"Return\">Enter</entry>				\
+	     <entry string=\"Esc\">Esc</entry>					\
+	     <entry string=\"Space\">スペース</entry>				\
+	     <entry string=\"PgUp\">PgUp</entry>				\
+	     <entry string=\"PgDown\">PgDn</entry>				\
+	     <entry string=\"End\">End</entry>					\
+	     <entry string=\"Home\">Home</entry>				\
 	     <entry string=\"Left\">左</entry>					\
 	     <entry string=\"Up\">上</entry>					\
 	     <entry string=\"Right\">右</entry>					\
 	     <entry string=\"Down\">下</entry>					\
+	     <entry string=\"Ins\">Ins</entry>					\
+	     <entry string=\"Del\">Del</entry>					\
+	     <entry string=\"Ctrl\">Ctrl</entry>				\
+	     <entry string=\"Alt\">Alt</entry>					\
+	     <entry string=\"Shift\">Shift</entry>				\
 										\
 	     <entry string=\"Open file\">ファイルを開く</entry>			\
 	     <entry string=\"Save file\">ファイルを保存する</entry>			\
@@ -53,8 +67,8 @@ static const char *smooth_ja =
 										\
 	     <entry string=\"Tip of the day\">今日のヒント</entry>			\
 	     <entry string=\"Did you know...\">ご存知ですか...</entry>		\
-	     <entry string=\"Show tips on startup\">起動時に秘訣を表示する</entry>	\
-	     <entry string=\"Next tip\">次の秘訣</entry>				\
+	     <entry string=\"Show tips on startup\">起動時にヒントを表示する</entry>	\
+	     <entry string=\"Next tip\">次のヒント</entry>				\
 	   </data>								\
 	 </LangFile>";
 

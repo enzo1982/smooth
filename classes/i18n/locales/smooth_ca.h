@@ -70,7 +70,7 @@ static const char *smooth_ca =
 	     <entry string=\"Tip of the day\">Consell del dia</entry>			\
 	     <entry string=\"Did you know...\">Sabíeu que...</entry>			\
 	     <entry string=\"Show tips on startup\">Mostra consells en iniciar</entry>	\
-	     <entry string=\"Next tip\">Següent consell</entry>				\
+	     <entry string=\"Next tip\">Consell següent</entry>				\
 	   </data>									\
 	 </LangFile>";
 

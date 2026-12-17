@@ -24,7 +24,7 @@ static const char *smooth_da =
 	   <data>								\
 	     <entry string=\"0123456789.,3;0\">0123456789,.3;0</entry>		\
 										\
-	     <entry string=\"OK\">O.k.</entry>					\
+	     <entry string=\"OK\">OK</entry>					\
 	     <entry string=\"Cancel\">Annullér</entry>				\
 	     <entry string=\"Yes\">Ja</entry>					\
 	     <entry string=\"No\">Nej</entry>					\
@@ -44,10 +44,19 @@ static const char *smooth_da =
 	     <entry string=\"Return\">Retur</entry>				\
 	     <entry string=\"Esc\">Esc</entry>					\
 	     <entry string=\"Space\">Mellemrum</entry>				\
+	     <entry string=\"PgUp\">PgUp</entry>				\
+	     <entry string=\"PgDown\">PgDn</entry>				\
+	     <entry string=\"End\">End</entry>					\
+	     <entry string=\"Home\">Home</entry>				\
 	     <entry string=\"Left\">Venstre</entry>				\
 	     <entry string=\"Up\">Op</entry>					\
 	     <entry string=\"Right\">Højre</entry>				\
 	     <entry string=\"Down\">Ned</entry>					\
+	     <entry string=\"Ins\">Ins</entry>					\
+	     <entry string=\"Del\">Del</entry>					\
+	     <entry string=\"Ctrl\">Ctrl</entry>				\
+	     <entry string=\"Alt\">Alt</entry>					\
+	     <entry string=\"Shift\">Skift</entry>				\
 										\
 	     <entry string=\"Open file\">Åbn fil</entry>			\
 	     <entry string=\"Save file\">Gem fil</entry>			\

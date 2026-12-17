@@ -39,11 +39,24 @@ static const char *smooth_cs =
 	     <entry string=\"Clear\">Vyprázdnit</entry>					\
 	     <entry string=\"Select all\">Vybrat vše</entry>				\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">Mezerník</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Vlevo</entry>					\
 	     <entry string=\"Up\">Nahoru</entry>					\
 	     <entry string=\"Right\">Vpravo</entry>					\
 	     <entry string=\"Down\">Dolů</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Otevřít soubor</entry>				\
 	     <entry string=\"Save file\">Uložit soubor</entry>				\

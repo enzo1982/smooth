@@ -36,19 +36,31 @@ static const char *smooth_hu =
 	     <entry string=\"Cut\">Kivágás</entry>						\
 	     <entry string=\"Copy\">Másolás</entry>						\
 	     <entry string=\"Paste\">Beillesztés</entry>					\
-	     <entry string=\"Clear\">A mező(k) törlése</entry>					\
+	     <entry string=\"Clear\">Törlés</entry>						\
 	     <entry string=\"Select all\">Minden kijelölése</entry>				\
 												\
 	     <entry string=\"Backspace\">Visszalépés</entry>					\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
 	     <entry string=\"Space\">Szóköz</entry>						\
+	     <entry string=\"PgUp\">PgUp</entry>						\
+	     <entry string=\"PgDown\">PgDn</entry>						\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
 	     <entry string=\"Left\">Balra</entry>						\
 	     <entry string=\"Up\">Fel</entry>							\
 	     <entry string=\"Right\">Jobbra</entry>						\
 	     <entry string=\"Down\">Le</entry>							\
+	     <entry string=\"Ins\">Ins</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Shift</entry>						\
 												\
 	     <entry string=\"Open file\">Fájl megnyitása</entry>				\
-	     <entry string=\"Save file\">A fájl mentése</entry>					\
-	     <entry string=\"Save file as\">A fájl mentése mint</entry>				\
+	     <entry string=\"Save file\">Fájl mentése</entry>					\
+	     <entry string=\"Save file as\">Fájl mentése másként</entry>			\
 	     <entry string=\"Select directory\">Mappa kiválasztása</entry>			\
 	     <entry string=\"Select font\">Betűtípus kiválasztása</entry>			\
 												\
@@ -57,7 +69,7 @@ static const char *smooth_hu =
 												\
 	     <entry string=\"Tip of the day\">A nap tippje</entry>				\
 	     <entry string=\"Did you know...\">Tudta, hogy...</entry>				\
-	     <entry string=\"Show tips on startup\">Felhasználási tipp indításkor</entry>	\
+	     <entry string=\"Show tips on startup\">Tippek megjelenítése indításkor</entry>	\
 	     <entry string=\"Next tip\">Következő</entry>					\
 	   </data>										\
 	 </LangFile>";

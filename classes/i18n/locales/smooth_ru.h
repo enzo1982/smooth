@@ -32,17 +32,31 @@ static const char *smooth_ru =
 	     <entry string=\"Abort\">Прервать</entry>					\
 	     <entry string=\"Ignore\">Игнорировать</entry>				\
 											\
-	     <entry string=\"Undo\">Отменить действие</entry>				\
+	     <entry string=\"Undo\">Отменить</entry>					\
 	     <entry string=\"Cut\">Вырезать</entry>					\
 	     <entry string=\"Copy\">Копировать</entry>					\
 	     <entry string=\"Paste\">Вставить</entry>					\
 	     <entry string=\"Clear\">Очистить</entry>					\
-	     <entry string=\"Select all\">Выделить все</entry>				\
+	     <entry string=\"Select all\">Выделить всё</entry>				\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
+	     <entry string=\"Space\">Пробел</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Влево</entry>					\
 	     <entry string=\"Up\">Вверх</entry>						\
 	     <entry string=\"Right\">Вправо</entry>					\
 	     <entry string=\"Down\">Вниз</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Открыть файл</entry>				\
 	     <entry string=\"Save file\">Сохранить файл</entry>				\
@@ -51,7 +65,7 @@ static const char *smooth_ru =
 	     <entry string=\"Select font\">Выбор шрифта</entry>				\
 											\
 	     <entry string=\"Color selection\">Выбор цвета</entry>			\
-	     <entry string=\"HTML code\">код HTML</entry>				\
+	     <entry string=\"HTML code\">Код HTML</entry>				\
 											\
 	     <entry string=\"Tip of the day\">Совет дня</entry>				\
 	     <entry string=\"Did you know...\">Знаете ли вы ...</entry>			\

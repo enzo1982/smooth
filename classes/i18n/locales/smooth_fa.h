@@ -31,24 +31,43 @@ static const char *smooth_fa =
 	     <entry string=\"Yes\">بله</entry>						\
 	     <entry string=\"No\">نه</entry>						\
 	     <entry string=\"Retry\">سعی مجدد</entry>					\
-	     <entry string=\"Abort\">لغو</entry>					\
-	     <entry string=\"Ignore\">چشم پوشي</entry>					\
+	     <entry string=\"Abort\">قطع</entry>					\
+	     <entry string=\"Ignore\">چشم پوشی</entry>					\
 											\
 	     <entry string=\"Undo\">واگرد</entry>					\
 	     <entry string=\"Cut\">برش</entry>						\
-	     <entry string=\"Copy\">کپي</entry>						\
+	     <entry string=\"Copy\">کپی</entry>						\
 	     <entry string=\"Paste\">چسباندن</entry>					\
 	     <entry string=\"Clear\">پاک کردن</entry>					\
 	     <entry string=\"Select all\">برگزیدن همه</entry>				\
 											\
-	     <entry string=\"Open file\">باز کردن فايل</entry>				\
-	     <entry string=\"Save file\">ذخیرۀ فايل</entry>				\
-	     <entry string=\"Save file as\">ذخیرۀ فايل به عنوان</entry>			\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
+	     <entry string=\"Space\">فاصله</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
+	     <entry string=\"Left\">چپ</entry>						\
+	     <entry string=\"Up\">بالا</entry>						\
+	     <entry string=\"Right\">راست</entry>					\
+	     <entry string=\"Down\">پایین</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
+											\
+	     <entry string=\"Open file\">باز کردن فایل</entry>				\
+	     <entry string=\"Save file\">ذخیرۀ فایل</entry>				\
+	     <entry string=\"Save file as\">ذخیرۀ فایل به عنوان</entry>			\
 	     <entry string=\"Select directory\">برگزیدن پوشه</entry>			\
 	     <entry string=\"Select font\">برگزیدن فونت</entry>				\
 											\
 	     <entry string=\"Color selection\">برگزیدن رنگ</entry>			\
-	     <entry string=\"HTML code\">HTML کد</entry>				\
+	     <entry string=\"HTML code\">کد HTML</entry>				\
 											\
 	     <entry string=\"Tip of the day\">نکتۀ روز</entry>				\
 	     <entry string=\"Did you know...\">آیا می‌دانید...</entry>			\

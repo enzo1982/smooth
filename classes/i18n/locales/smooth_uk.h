@@ -32,18 +32,31 @@ static const char *smooth_uk =
 	     <entry string=\"Abort\">Перервати</entry>					\
 	     <entry string=\"Ignore\">Ігнорувати</entry>				\
 											\
-	     <entry string=\"Undo\">Вернути</entry>					\
+	     <entry string=\"Undo\">Скасувати дію</entry>				\
 	     <entry string=\"Cut\">Вирізати</entry>					\
-	     <entry string=\"Copy\">Скопіювати</entry>					\
+	     <entry string=\"Copy\">Копіювати</entry>					\
 	     <entry string=\"Paste\">Вставити</entry>					\
 	     <entry string=\"Clear\">Очистити</entry>					\
 	     <entry string=\"Select all\">Вибрати все</entry>				\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">Пропуск</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Стрілка ліворуч</entry>				\
 	     <entry string=\"Up\">Стрілка вгору</entry>					\
 	     <entry string=\"Right\">Стрілка праворуч</entry>				\
 	     <entry string=\"Down\">Стрілка вниз</entry>				\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Відкрити файл</entry>				\
 	     <entry string=\"Save file\">Зберегти файл</entry>				\
@@ -52,11 +65,11 @@ static const char *smooth_uk =
 	     <entry string=\"Select font\">Виберіть шрифт</entry>			\
 											\
 	     <entry string=\"Color selection\">Виберіть колір</entry>			\
-	     <entry string=\"HTML code\">HTML код</entry>				\
+	     <entry string=\"HTML code\">Код HTML</entry>				\
 											\
 	     <entry string=\"Tip of the day\">Порада дня</entry>			\
 	     <entry string=\"Did you know...\">Чи знаєте ви, що...</entry>		\
-	     <entry string=\"Show tips on startup\">Показати при запуску</entry>	\
+	     <entry string=\"Show tips on startup\">Показувати поради під час запуску</entry>	\
 	     <entry string=\"Next tip\">Наступна</entry>				\
 	   </data>									\
 	 </LangFile>";

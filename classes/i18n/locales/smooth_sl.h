@@ -40,11 +40,23 @@ static const char *smooth_sl =
 	     <entry string=\"Select all\">Izberi vse</entry>				\
 											\
 	     <entry string=\"Backspace\">Vračalka</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">Preslednica</entry>				\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Levo</entry>					\
 	     <entry string=\"Up\">Gor</entry>						\
 	     <entry string=\"Right\">Desno</entry>					\
 	     <entry string=\"Down\">Dol</entry>						\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Odpri datoteko</entry>				\
 	     <entry string=\"Save file\">Shrani datoteko</entry>			\
@@ -53,7 +65,7 @@ static const char *smooth_sl =
 	     <entry string=\"Select font\">Izberite pisavo</entry>			\
 											\
 	     <entry string=\"Color selection\">Izberite barvo</entry>			\
-	     <entry string=\"HTML code\">HTML kodo</entry>				\
+	     <entry string=\"HTML code\">Koda HTML</entry>				\
 											\
 	     <entry string=\"Tip of the day\">Nasvet dneva</entry>			\
 	     <entry string=\"Did you know...\">Ali ste vedeli ...</entry>		\

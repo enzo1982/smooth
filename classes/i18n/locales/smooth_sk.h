@@ -39,11 +39,24 @@ static const char *smooth_sk =
 	     <entry string=\"Clear\">Vyčistiť</entry>					\
 	     <entry string=\"Select all\">Vybrať všetko</entry>				\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
+	     <entry string=\"Return\">Enter</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">Medzera</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Šípka doľava</entry>				\
 	     <entry string=\"Up\">Šípka hore</entry>					\
 	     <entry string=\"Right\">Šípka doprava</entry>				\
 	     <entry string=\"Down\">Šípka dole</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Otvoriť súbor</entry>				\
 	     <entry string=\"Save file\">Uložiť súbor</entry>				\

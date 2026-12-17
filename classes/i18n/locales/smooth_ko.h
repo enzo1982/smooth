@@ -37,11 +37,28 @@ static const char *smooth_ko =
 	     <entry string=\"Clear\">지우기</entry>				\
 	     <entry string=\"Select all\">모두 선택</entry>			\
 										\
+	     <entry string=\"Backspace\">Backspace</entry>			\
+	     <entry string=\"Tab\">Tab</entry>					\
+	     <entry string=\"Return\">Enter</entry>				\
+	     <entry string=\"Esc\">Esc</entry>					\
 	     <entry string=\"Space\">스페이스</entry>				\
+	     <entry string=\"PgUp\">PgUp</entry>				\
+	     <entry string=\"PgDown\">PgDn</entry>				\
+	     <entry string=\"End\">End</entry>					\
+	     <entry string=\"Home\">Home</entry>				\
+	     <entry string=\"Left\">왼쪽</entry>					\
+	     <entry string=\"Up\">위쪽</entry>					\
+	     <entry string=\"Right\">오른쪽</entry>				\
+	     <entry string=\"Down\">아래쪽</entry>					\
+	     <entry string=\"Ins\">Ins</entry>					\
+	     <entry string=\"Del\">Del</entry>					\
+	     <entry string=\"Ctrl\">Ctrl</entry>				\
+	     <entry string=\"Alt\">Alt</entry>					\
+	     <entry string=\"Shift\">Shift</entry>				\
 										\
 	     <entry string=\"Open file\">파일 열기</entry>			\
 	     <entry string=\"Save file\">파일 저장</entry>			\
-	     <entry string=\"Save file as\">다른 파일이름으로 저장</entry>		\
+	     <entry string=\"Save file as\">다른 이름으로 저장</entry>			\
 	     <entry string=\"Select directory\">폴더 선택</entry>			\
 	     <entry string=\"Select font\">글꼴 선택</entry>			\
 										\

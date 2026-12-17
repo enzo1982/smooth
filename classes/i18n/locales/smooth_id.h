@@ -32,12 +32,31 @@ static const char *smooth_id =
 	     <entry string=\"Abort\">Batalkan</entry>						\
 	     <entry string=\"Ignore\">Abaikan</entry>						\
 												\
-	     <entry string=\"Undo\">Tak jadi</entry>						\
+	     <entry string=\"Undo\">Urungkan</entry>						\
 	     <entry string=\"Cut\">Potong</entry>						\
 	     <entry string=\"Copy\">Salin</entry>						\
 	     <entry string=\"Paste\">Tempel</entry>						\
 	     <entry string=\"Clear\">Bersihkan</entry>						\
 	     <entry string=\"Select all\">Pilih semua</entry>					\
+												\
+	     <entry string=\"Backspace\">Backspace</entry>					\
+	     <entry string=\"Tab\">Tab</entry>							\
+	     <entry string=\"Return\">Enter</entry>						\
+	     <entry string=\"Esc\">Esc</entry>							\
+	     <entry string=\"Space\">Spasi</entry>						\
+	     <entry string=\"PgUp\">PgUp</entry>						\
+	     <entry string=\"PgDown\">PgDn</entry>						\
+	     <entry string=\"End\">End</entry>							\
+	     <entry string=\"Home\">Home</entry>						\
+	     <entry string=\"Left\">Kiri</entry>						\
+	     <entry string=\"Up\">Atas</entry>							\
+	     <entry string=\"Right\">Kanan</entry>						\
+	     <entry string=\"Down\">Bawah</entry>						\
+	     <entry string=\"Ins\">Ins</entry>							\
+	     <entry string=\"Del\">Del</entry>							\
+	     <entry string=\"Ctrl\">Ctrl</entry>						\
+	     <entry string=\"Alt\">Alt</entry>							\
+	     <entry string=\"Shift\">Shift</entry>						\
 												\
 	     <entry string=\"Open file\">Buka berkas</entry>					\
 	     <entry string=\"Save file\">Simpan berkas</entry>					\
@@ -50,7 +69,7 @@ static const char *smooth_id =
 												\
 	     <entry string=\"Tip of the day\">Tip hari ini</entry>				\
 	     <entry string=\"Did you know...\">Apakah anda tahu...</entry>			\
-	     <entry string=\"Show tips on startup\">Tampilkan pada mulai hidupkan</entry>	\
+	     <entry string=\"Show tips on startup\">Tampilkan tip saat memulai</entry>		\
 	     <entry string=\"Next tip\">Berikutnya</entry>					\
 	   </data>										\
 	 </LangFile>";

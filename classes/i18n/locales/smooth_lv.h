@@ -39,14 +39,24 @@ static const char *smooth_lv =
 	     <entry string=\"Clear\">Tīrīt</entry>					\
 	     <entry string=\"Select all\">Izvēlēties visus</entry>			\
 											\
+	     <entry string=\"Backspace\">Backspace</entry>				\
+	     <entry string=\"Tab\">Tab</entry>						\
 	     <entry string=\"Return\">Ievads</entry>					\
+	     <entry string=\"Esc\">Esc</entry>						\
 	     <entry string=\"Space\">Atstarpe</entry>					\
-	     <entry string=\"End\">Beigas</entry>					\
-	     <entry string=\"Home\">Mājas</entry>					\
+	     <entry string=\"PgUp\">PgUp</entry>					\
+	     <entry string=\"PgDown\">PgDn</entry>					\
+	     <entry string=\"End\">End</entry>						\
+	     <entry string=\"Home\">Home</entry>					\
 	     <entry string=\"Left\">Pakreisi</entry>					\
 	     <entry string=\"Up\">Uz augšu</entry>					\
 	     <entry string=\"Right\">Pa labi</entry>					\
 	     <entry string=\"Down\">Uz leju</entry>					\
+	     <entry string=\"Ins\">Ins</entry>						\
+	     <entry string=\"Del\">Del</entry>						\
+	     <entry string=\"Ctrl\">Ctrl</entry>					\
+	     <entry string=\"Alt\">Alt</entry>						\
+	     <entry string=\"Shift\">Shift</entry>					\
 											\
 	     <entry string=\"Open file\">Atvērt failu</entry>				\
 	     <entry string=\"Save file\">Saglabāt failu</entry>				\

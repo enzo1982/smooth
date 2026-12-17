@@ -27,7 +27,7 @@ static const char *smooth_pa =
 	     <entry string=\"OK\">ਠੀਕ ਹੈ</entry>					\
 	     <entry string=\"Cancel\">ਰੱਦ ਕਰੋ</entry>				\
 	     <entry string=\"Yes\">ਹਾਂ</entry>					\
-	     <entry string=\"No\">ਨਹ</entry>					\
+	     <entry string=\"No\">ਨਹੀਂ</entry>					\
 	     <entry string=\"Retry\">ਮੁੜ-ਕੋਸ਼ਿਸ਼</entry>				\
 	     <entry string=\"Abort\">ਛੱਡੋ</entry>					\
 	     <entry string=\"Ignore\">ਅਣਡਿੱਠ</entry>				\
@@ -37,25 +37,39 @@ static const char *smooth_pa =
 	     <entry string=\"Copy\">ਨਕਲ</entry>					\
 	     <entry string=\"Paste\">ਚਿਪਕਾਓ</entry>				\
 	     <entry string=\"Clear\">ਸਾਫ਼</entry>					\
-	     <entry string=\"Select all\">ਸਭ ਚੁਣ</entry>				\
+	     <entry string=\"Select all\">ਸਭ ਚੁਣੋ</entry>			\
 										\
-	     <entry string=\"Left\">ਖੱਬ</entry>					\
+	     <entry string=\"Backspace\">Backspace</entry>			\
+	     <entry string=\"Tab\">Tab</entry>					\
+	     <entry string=\"Return\">Enter</entry>				\
+	     <entry string=\"Esc\">Esc</entry>					\
+	     <entry string=\"Space\">ਸਪੇਸ</entry>				\
+	     <entry string=\"PgUp\">PgUp</entry>				\
+	     <entry string=\"PgDown\">PgDn</entry>				\
+	     <entry string=\"End\">End</entry>					\
+	     <entry string=\"Home\">Home</entry>				\
+	     <entry string=\"Left\">ਖੱਬੇ</entry>				\
 	     <entry string=\"Up\">ਉੱਤੇ</entry>					\
-	     <entry string=\"Right\">ਸੱਜ</entry>					\
-	     <entry string=\"Down\">ਹੇਠ</entry>					\
+	     <entry string=\"Right\">ਸੱਜੇ</entry>				\
+	     <entry string=\"Down\">ਹੇਠਾਂ</entry>				\
+	     <entry string=\"Ins\">Ins</entry>					\
+	     <entry string=\"Del\">Del</entry>					\
+	     <entry string=\"Ctrl\">Ctrl</entry>				\
+	     <entry string=\"Alt\">Alt</entry>					\
+	     <entry string=\"Shift\">Shift</entry>				\
 										\
-	     <entry string=\"Open file\">ਫਾਇਲ ਖੋਲ</entry>			\
+	     <entry string=\"Open file\">ਫਾਇਲ ਖੋਲ੍ਹੋ</entry>			\
 	     <entry string=\"Save file\">ਫਾਇਲ ਸੰਭਾਲੋ</entry>			\
 	     <entry string=\"Save file as\">ਫਾਇਲ ਇੰਝ ਸੰਭਾਲੋ</entry>		\
-	     <entry string=\"Select directory\">ਫੋਲਡਰ ਚੁਣ</entry>			\
-	     <entry string=\"Select font\">ਫੋਂਟ ਚੁਣ</entry>			\
+	     <entry string=\"Select directory\">ਫੋਲਡਰ ਚੁਣੋ</entry>		\
+	     <entry string=\"Select font\">ਫੋਂਟ ਚੁਣੋ</entry>			\
 										\
-	     <entry string=\"Color selection\">ਰੰਗ ਚੁਣ</entry>			\
-	     <entry string=\"HTML code\">HTML code</entry>			\
+	     <entry string=\"Color selection\">ਰੰਗ ਚੁਣੋ</entry>			\
+	     <entry string=\"HTML code\">HTML ਕੋਡ</entry>			\
 										\
 	     <entry string=\"Tip of the day\">ਅੱਜ ਦਾ ਸੁਝਾਅ</entry>		\
 	     <entry string=\"Did you know...\">ਕੀ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ...</entry>		\
-	     <entry string=\"Show tips on startup\">ਸ਼ੁਰੂ ਵੇਲੇ ਟਿੱਪ ਵੇਖ</entry>	\
+	     <entry string=\"Show tips on startup\">ਸ਼ੁਰੂ ਵੇਲੇ ਸੁਝਾਅ ਵੇਖਾਓ</entry>	\
 	     <entry string=\"Next tip\">ਅੱਗੇ</entry>				\
 	   </data>								\
 	 </LangFile>";

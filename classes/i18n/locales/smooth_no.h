@@ -40,11 +40,23 @@ static const char *smooth_no =
 	     <entry string=\"Select all\">Velg alt</entry>			\
 										\
 	     <entry string=\"Backspace\">Rettetast</entry>			\
+	     <entry string=\"Tab\">Tab</entry>					\
+	     <entry string=\"Return\">Enter</entry>				\
+	     <entry string=\"Esc\">Esc</entry>					\
 	     <entry string=\"Space\">Mellomrom</entry>				\
+	     <entry string=\"PgUp\">PgUp</entry>				\
+	     <entry string=\"PgDown\">PgDn</entry>				\
+	     <entry string=\"End\">End</entry>					\
+	     <entry string=\"Home\">Home</entry>				\
 	     <entry string=\"Left\">Venstre</entry>				\
 	     <entry string=\"Up\">Opp</entry>					\
 	     <entry string=\"Right\">Høyre</entry>				\
 	     <entry string=\"Down\">Ned</entry>					\
+	     <entry string=\"Ins\">Ins</entry>					\
+	     <entry string=\"Del\">Del</entry>					\
+	     <entry string=\"Ctrl\">Ctrl</entry>				\
+	     <entry string=\"Alt\">Alt</entry>					\
+	     <entry string=\"Shift\">Skift</entry>				\
 										\
 	     <entry string=\"Open file\">Åpne fil</entry>			\
 	     <entry string=\"Save file\">Lagre fil</entry>			\

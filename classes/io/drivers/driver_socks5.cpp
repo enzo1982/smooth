@@ -9,262 +9,174 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <smooth/io/drivers/driver_socks5.h>
-#include <smooth/misc/math.h>
 
-#if defined __WIN32__
-#	include <windows.h>
-#else
-#	include <unistd.h>
-#	include <sys/socket.h>
-#	include <netdb.h>
-#	include <netinet/in.h>
-#endif
+#include "socket.h"
+
+#include <string.h>
+
+/* Copy the UTF-8 bytes of a string. Returns their number, or -1 if there
+ * are more than 255.
+ */
+static S::Int CopyBytes(const S::String &string, unsigned char *bytes)
+{
+	if (string == NIL) return 0;
+
+	const char	*converted = string.ConvertTo("UTF-8");
+	S::Int		 length	   = strlen(converted);
+
+	if (length > 255) return -1;
+
+	memcpy(bytes, converted, length);
+
+	return length;
+}
 
 S::IO::DriverSOCKS5::DriverSOCKS5(const String &proxy, Int socksPort, const String &hostName, Int port, const String &uname, const String &passwd) : Driver()
 {
+	Connect(proxy, socksPort, hostName, port, uname, passwd, NIL);
+}
+
+S::IO::DriverSOCKS5::DriverSOCKS5(const String &proxy, Int socksPort, const String &hostName, Int port, const String &uname, const String &passwd, Callback0<Bool> *cancel) : Driver()
+{
+	Connect(proxy, socksPort, hostName, port, uname, passwd, cancel);
+}
+
+S::Void S::IO::DriverSOCKS5::Connect(const String &proxy, Int socksPort, const String &hostName, Int port, const String &uname, const String &passwd, Callback0<Bool> *cancel)
+{
 	closeStream = False;
 
-	stream	    = -1;
+	stream	    = Socket::Invalid;
 	size	    = -1;
 
-	if (hostName == NIL || hostName.Length() > 255) { lastError = IO_ERROR_BADPARAM; return; }
+	Socket::SetCancel(this, cancel);
 
-	/* Open TCP/IP socket.
+	/* Copy the bytes of the host name, user and password, as the
+	 * buffers of the conversions do not stay valid while the cancel
+	 * callback runs.
 	 */
-	stream = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+	unsigned char	 hostNameBytes[256];
+	unsigned char	 unameBytes[256];
+	unsigned char	 passwdBytes[256];
 
-	if (stream == (unsigned) (~0)) { lastError = IO_ERROR_UNEXPECTED; return; }
+	Int		 hostNameLen = CopyBytes(hostName, hostNameBytes);
+	Int		 unameLen    = CopyBytes(uname, unameBytes);
+	Int		 passwdLen   = CopyBytes(passwd, passwdBytes);
 
-	closeStream = True;
-
-	/* Get proxy hostname.
-	 */
-	hostent		*host = gethostbyname(proxy);
-
-	if (host == NIL) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+	if (hostNameLen <= 0 || unameLen < 0 || passwdLen < 0) { lastError = IO_ERROR_BADPARAM; return; }
 
 	/* Connect to proxy.
 	 */
-	sockaddr_in	 saddr;
+	stream = Socket::Open(this, proxy, socksPort);
 
-	saddr.sin_family = AF_INET;
-	saddr.sin_addr	 = *((in_addr *) *host->h_addr_list);
-	saddr.sin_port	 = htons((short) socksPort);
+	if (stream == Socket::Invalid) { lastError = IO_ERROR_UNEXPECTED; return; }
 
-	memset(&saddr.sin_zero, 0, sizeof(saddr.sin_zero));
+	closeStream = True;
 
-	if (connect(stream, (sockaddr *) &saddr, sizeof(struct sockaddr)) == -1) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-	/* Send connect request.
+	/* Negotiate the authentication method.
 	 */
-	if (uname == NIL)
+	unsigned char	 socksdata[3 + 255 + 255];
+
+	socksdata[0] = 5;				// SOCKS version 5
+	socksdata[1] = uname == NIL ? 1 : 2;		// Number of authentication methods
+	socksdata[2] = 0x00;				// Method 0x00: No authentication
+	socksdata[3] = 0x02;				// Method 0x02: Username / password
+
+	if (!Socket::SendAll(this, stream, socksdata, 2 + socksdata[1])) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+
+	/* Read and evaluate response. The proxy must choose one of the
+	 * methods we offered.
+	 */
+	if (!Socket::ReceiveAll(this, stream, socksdata, 2)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+
+	if (socksdata[0] != 5 || (socksdata[1] != 0x00 && (socksdata[1] != 0x02 || uname == NIL))) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+
+	if (socksdata[1] == 0x02)
 	{
-		unsigned char	*socksdata = new unsigned char [3];
+		/* Method 0x02: Username / password
+		 */
+		socksdata[0] = 1;
+		socksdata[1] = unameLen;
 
-		socksdata[0] = 5;	// SOCKS version 5
-		socksdata[1] = 1;	// One authentication method
-		socksdata[2] = 0x00;	// Method 1: No authentication
+		memcpy(socksdata + 2, unameBytes, unameLen);
 
-		if (send(stream, (char *) socksdata, 3, 0) < 3) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+		socksdata[2 + unameLen] = passwdLen;
+
+		memcpy(socksdata + 3 + unameLen, passwdBytes, passwdLen);
+
+		if (!Socket::SendAll(this, stream, socksdata, 3 + unameLen + passwdLen)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
 		/* Read and evaluate response.
 		 */
-		int	 recbytes = 0;
+		if (!Socket::ReceiveAll(this, stream, socksdata, 2)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
-		while (recbytes != 2)
-		{
-			int	 bytes = recv(stream, (char *) socksdata + recbytes, 2 - recbytes, 0);
-
-			if (bytes <= 0) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-			recbytes += bytes;
-		}
-
-		/* Check if proxy requires authentication.
+		/* Check if proxy accepted username/password.
 		 */
-		if (socksdata[1] == 0xFF) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-		delete [] socksdata;
-	}
-	else
-	{
-		unsigned char	*socksdata = new unsigned char [4];
-
-		socksdata[0] = 5;	// SOCKS version 5
-		socksdata[1] = 2;	// Two authentication methods
-		socksdata[2] = 0x00;	// Method 0x00: No authentication
-		socksdata[3] = 0x02;	// Method 0x02: Username / password
-
-		if (send(stream, (char *) socksdata, 4, 0) < 4) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-		/* Read and evaluate response.
-		 */
-		int	 recbytes = 0;
-
-		while (recbytes != 2)
-		{
-			int	 bytes = recv(stream, (char *) socksdata + recbytes, 2 - recbytes, 0);
-
-			if (bytes <= 0) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-			recbytes += bytes;
-		}
-
-		/* Check if proxy accepted authentication method.
-		 */
-		if (socksdata[1] == 0xFF) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-		if (socksdata[1] == 0x02)
-		{
-			/* Method 0x02: Username / password
-			 */
-			delete [] socksdata;
-
-			Int	 unameLen  = strlen(uname);
-			Int	 passwdLen = passwd != NIL ? strlen(passwd) : 0;
-
-			socksdata = new unsigned char [3 + unameLen + passwdLen];
-
-			socksdata[0] = 1;
-			socksdata[1] = unameLen;
-
-			for (Int i = 0; i < unameLen; i++) socksdata[2 + i] = uname[i];
-
-			socksdata[2 + unameLen] = passwdLen;
-
-			for (Int i = 0; i < passwdLen; i++) socksdata[3 + unameLen + i] = passwd[i];
-
-			if (send(stream, (char *) socksdata, 3 + unameLen + passwdLen, 0) < 3 + unameLen + passwdLen) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-			/* Read and evaluate response.
-			 */
-			int	 recbytes = 0;
-
-			while (recbytes != 2)
-			{
-				int	 bytes = recv(stream, (char *) socksdata + recbytes, 2 - recbytes, 0);
-
-				if (bytes <= 0) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-				recbytes += bytes;
-			}
-
-			/* Check if proxy accepted username/password.
-			 */
-			if (socksdata[1] != 0x00) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-		}
-
-		delete [] socksdata;
+		if (socksdata[0] != 1 || socksdata[1] != 0x00) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 	}
 
 	/* Send connect request.
 	 */
-	unsigned char	*socksdata = new unsigned char [5 + 255 + 2];
-
-	Int	 hostNameLen = strlen(hostName);
-
 	socksdata[0] = 5;	// SOCKS version 5
 	socksdata[1] = 0x01;	// Command: Connect
 	socksdata[2] = 0x00;	// Reserved field
 	socksdata[3] = 0x03;	// Connect type: Domain name
 	socksdata[4] = hostNameLen;
 
-	for (Int i = 0; i < hostNameLen; i++) socksdata[5 + i] = hostName[i];
+	memcpy(socksdata + 5, hostNameBytes, hostNameLen);
 
-	socksdata[5 + hostNameLen] = htons((short) port) % 256;
-	socksdata[6 + hostNameLen] = htons((short) port) / 256;
+	socksdata[5 + hostNameLen] = (port >> 8) & 255;
+	socksdata[6 + hostNameLen] =  port	     & 255;
 
-	if (send(stream, (char *) socksdata, 7 + hostNameLen, 0) < 7 + hostNameLen) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+	if (!Socket::SendAll(this, stream, socksdata, 7 + hostNameLen)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
 	/* Receive and evaluate first 4 bytes of answer.
 	 */
-	int	 recbytes = 0;
-
-	while (recbytes != 4)
-	{
-		int	 bytes = recv(stream, (char *) socksdata + recbytes, 4 - recbytes, 0);
-
-		if (bytes <= 0) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-		recbytes += bytes;
-	}
+	if (!Socket::ReceiveAll(this, stream, socksdata, 4)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
 	/* Check if connect attempt was successful.
 	 */
-	if (socksdata[1] != 0x00) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+	if (socksdata[0] != 5 || socksdata[1] != 0x00) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
-	/* Receive rest of answer.
+	/* Receive rest of answer, the bound address and port.
 	 */
-	if (socksdata[3] == 0x01)
+	Int	 rest = 0;
+
+	if	(socksdata[3] == 0x01) rest = 4 + 2;	// IPv4 address
+	else if (socksdata[3] == 0x04) rest = 16 + 2;	// IPv6 address
+	else if (socksdata[3] == 0x03)			// Host name
 	{
-		/* Read IP address and port.
-		 */
-		int	 recbytes = 0;
+		if (!Socket::ReceiveAll(this, stream, socksdata + 4, 1)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
-		while (recbytes != 6)
-		{
-			int	 bytes = recv(stream, (char *) socksdata + 4 + recbytes, 6 - recbytes, 0);
-
-			if (bytes <= 0) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-			recbytes += bytes;
-		}
-	}
-	else if (socksdata[3] == 0x03)
-	{
-		/* Read length of hostname.
-		 */
-		if (recv(stream, (char *) socksdata + 4, 1, 0) <= 0) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-		/* Read hostname and port.
-		 */
-		int	 neededbytes = Math::Min(255, socksdata[4]) + 2;
-		int	 recbytes    = 0;
-
-		while (recbytes != neededbytes)
-		{
-			int	 bytes = recv(stream, (char *) socksdata + 5 + recbytes, neededbytes - recbytes, 0);
-
-			if (bytes <= 0) { delete [] socksdata; Close(); lastError = IO_ERROR_UNEXPECTED; return; }
-
-			recbytes += bytes;
-		}
+		rest = socksdata[4] + 2;
 	}
 
-	delete [] socksdata;
+	if (rest == 0 || !Socket::ReceiveAll(this, stream, socksdata + 5, rest)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 }
 
 S::IO::DriverSOCKS5::~DriverSOCKS5()
 {
 	Close();
+
+	Socket::RemoveCancel(this);
 }
 
 S::Int S::IO::DriverSOCKS5::ReadData(UnsignedByte *data, Int dataSize)
 {
-	if (dataSize <= 0) return 0;
-
-	int	 bytes = recv(stream, (char *) data, dataSize, 0);
-
-	if (bytes <= 0) return -1;
-	else		return bytes;
+	return Socket::Read(this, stream, data, dataSize);
 }
 
 S::Int S::IO::DriverSOCKS5::WriteData(const UnsignedByte *data, Int dataSize)
 {
-	if (dataSize <= 0) return 0;
-
-	return send(stream, (const char *) data, dataSize, 0);
+	return Socket::Write(this, stream, data, dataSize);
 }
 
 S::Bool S::IO::DriverSOCKS5::Close()
 {
-#if defined __WIN32__
-	if (!closeStream || closesocket(stream) != 0) return False;
-#else
-	if (!closeStream || close(stream)	!= 0) return False;
-#endif
+	if (!closeStream || !Socket::Close(stream)) return False;
 
 	closeStream = False;
+
+	stream	    = Socket::Invalid;
 
 	return True;
 }

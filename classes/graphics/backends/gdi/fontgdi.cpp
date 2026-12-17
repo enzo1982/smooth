@@ -49,9 +49,14 @@ S::GUI::FontGDI::~FontGDI()
 {
 }
 
-S::GUI::Size S::GUI::FontGDI::GetTextSize(const String &text) const
+S::GUI::Size S::GUI::FontGDI::GetTextSize(const String &iText) const
 {
-	if (text == NIL) return Size();
+	if (iText == NIL) return Size();
+
+	/* Replace characters not supported by the system fonts of older Windows versions.
+	 */
+	String		 buffer;
+	const String	&text = Backends::BackendWin32::ReplaceUnsupportedCharacters(iText, buffer);
 
 	Int	 textLength = text.Length();
 

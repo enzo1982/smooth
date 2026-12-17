@@ -805,7 +805,11 @@ S::Int S::GUI::WindowGDI::SetTitle(const String &nTitle)
 {
 	if (hwnd == NIL) return Error();
 
-	SetWindowText(hwnd, nTitle);
+	/* Replace characters not supported by the system fonts of older Windows versions.
+	 */
+	String	 buffer;
+
+	SetWindowText(hwnd, Backends::BackendWin32::ReplaceUnsupportedCharacters(nTitle, buffer));
 
 	return Success();
 }

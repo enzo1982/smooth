@@ -276,12 +276,17 @@ S::Int S::GUI::SurfaceGDI::Box(const Rect &iRect, const Color &color, Int style,
 	return Success();
 }
 
-S::Int S::GUI::SurfaceGDI::SetText(const String &string, const Rect &iRect, const Font &iFont, Bool shadow)
+S::Int S::GUI::SurfaceGDI::SetText(const String &iString, const Rect &iRect, const Font &iFont, Bool shadow)
 {
 	if (window == NIL) return Success();
 
-	if (string == NIL) return Error();
-	if (shadow)	   return SurfaceBackend::SetText(string, iRect, iFont, shadow);
+	if (iString == NIL) return Error();
+	if (shadow)	    return SurfaceBackend::SetText(iString, iRect, iFont, shadow);
+
+	/* Replace characters not supported by the system fonts of older Windows versions.
+	 */
+	String		 buffer;
+	const String	&string = Backends::BackendWin32::ReplaceUnsupportedCharacters(iString, buffer);
 
 	Int	 stringLength = string.Length();
 

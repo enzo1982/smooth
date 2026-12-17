@@ -344,3 +344,34 @@ S::String S::Backends::BackendWin32::GetFullPathName(const String &shortPath)
 
 	return Directory::StripExtendedPathPrefix(buffer);
 }
+
+/* Replace characters that cannot be displayed with the system fonts of older Windows versions.
+ *
+ * The fonts of Windows versions before Vista do not include the Romanian letters S and T with
+ * comma below (U+0218 to U+021B), so replace them with the cedilla forms used on these systems.
+ *
+ * Returns the original string if nothing needs to be replaced and the buffer otherwise.
+ */
+const S::String &S::Backends::BackendWin32::ReplaceUnsupportedCharacters(const String &string, String &buffer)
+{
+	if (IsWindowsVersionAtLeast(VER_PLATFORM_WIN32_NT, 6)) return string;
+
+	Int	 length = string.Length();
+	Bool	 found	= False;
+
+	for (Int i = 0; i < length; i++) if (string[i] >= 0x0218 && string[i] <= 0x021B) { found = True; break; }
+
+	if (!found) return string;
+
+	buffer = string;
+
+	for (Int i = 0; i < length; i++)
+	{
+		if	(buffer[i] == 0x0218) buffer[i] = 0x015E;
+		else if (buffer[i] == 0x0219) buffer[i] = 0x015F;
+		else if (buffer[i] == 0x021A) buffer[i] = 0x0162;
+		else if (buffer[i] == 0x021B) buffer[i] = 0x0163;
+	}
+
+	return buffer;
+}

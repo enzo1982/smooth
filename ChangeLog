@@ -18,6 +18,7 @@ dd.mm.yy hh:mm - smooth alpha 0.9.11
 - number.cpp		- added functions for localizing and parsing number strings
 - locale.cpp		- added locale helper functions
 - unicode.cpp		- added Unicode helper functions
+- backendwin32.cpp	- show Romanian s/t with comma below as cedilla forms on Windows XP
 - translator.cpp	- select Latin American Spanish (es_419) for users in Spanish speaking countries in the Americas
 
 - fixed crash querying CPU info on systems without affinity setting support in libcpuid

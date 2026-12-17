@@ -55,6 +55,8 @@ namespace smooth
 				static Void	 UpdateColors();
 
 				static String	 GetFullPathName(const S::String &);
+
+				static const String	&ReplaceUnsupportedCharacters(const S::String &, S::String &);
 		};
 	};
 };

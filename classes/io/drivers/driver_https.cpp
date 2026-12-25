@@ -9,110 +9,118 @@
   * WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE. */
 
 #include <smooth/io/drivers/driver_https.h>
-#include <math.h>
 
-#if defined __WIN32__
-#	include <windows.h>
-#else
-#	include <unistd.h>
-#	include <sys/socket.h>
-#	include <netdb.h>
-#	include <netinet/in.h>
-#endif
+#include "socket.h"
+
+#include <string.h>
 
 S::IO::DriverHTTPS::DriverHTTPS(const String &proxy, Int httpPort, const String &hostName, Int port, const String &uname, const String &passwd) : Driver()
 {
+	Connect(proxy, httpPort, hostName, port, uname, passwd, NIL);
+}
+
+S::IO::DriverHTTPS::DriverHTTPS(const String &proxy, Int httpPort, const String &hostName, Int port, const String &uname, const String &passwd, Callback0<Bool> *cancel) : Driver()
+{
+	Connect(proxy, httpPort, hostName, port, uname, passwd, cancel);
+}
+
+S::Void S::IO::DriverHTTPS::Connect(const String &proxy, Int httpPort, const String &hostName, Int port, const String &uname, const String &passwd, Callback0<Bool> *cancel)
+{
 	closeStream = False;
 
-	stream	    = -1;
+	stream	    = Socket::Invalid;
 	size	    = -1;
 
-	if (hostName.Length() > 255) { lastError = IO_ERROR_BADPARAM; return; }
+	Socket::SetCancel(this, cancel);
 
-	/* Open TCP/IP socket.
+	if (hostName == NIL || hostName.Length() > 255) { lastError = IO_ERROR_BADPARAM; return; }
+
+	/* Spaces and control characters would end the request line early.
 	 */
-	stream = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-
-	if (stream == (unsigned) (~0)) { lastError = IO_ERROR_UNEXPECTED; return; }
-
-	closeStream = True;
-
-	/* Get proxy hostname.
-	 */
-	hostent		*host = gethostbyname(proxy);
-
-	if (host == NIL) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+	for (Int i = 0; i < hostName.Length(); i++)
+	{
+		if (hostName[i] <= 0x20 || hostName[i] == 0x7F) { lastError = IO_ERROR_BADPARAM; return; }
+	}
 
 	/* Connect to proxy.
 	 */
-	sockaddr_in	 saddr;
+	stream = Socket::Open(this, proxy, httpPort);
 
-	saddr.sin_family = AF_INET;
-	saddr.sin_addr	 = *((in_addr *) *host->h_addr_list);
-	saddr.sin_port	 = htons((short) httpPort);
+	if (stream == Socket::Invalid) { lastError = IO_ERROR_UNEXPECTED; return; }
 
-	memset(&saddr.sin_zero, 0, sizeof(saddr.sin_zero));
-
-	if (connect(stream, (sockaddr *) &saddr, sizeof(struct sockaddr)) == -1) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+	closeStream = True;
 
 	/* Send connect request.
 	 */
-	String	 connect = String("CONNECT ").Append(hostName).Append(":").Append(String::FromInt(port)).Append(" HTTP/1.1\n");
+	String	 target	 = String(hostName).Append(":").Append(String::FromInt(port));
+	String	 connect = String("CONNECT ").Append(target).Append(" HTTP/1.1\r\nHost: ").Append(target).Append("\r\n");
 
-	if (uname != NIL) connect.Append("Proxy-authentication: Basic ").Append(String(String(uname).Append(":").Append(passwd)).EncodeBase64()).Append("\n");
+	if (uname != NIL) connect.Append("Proxy-Authorization: Basic ").Append(String(String(uname).Append(":").Append(passwd)).EncodeBase64()).Append("\r\n");
 
-	connect.Append("\n");
+	connect.Append("\r\n");
 
-	if (send(stream, (char *) connect, connect.Length(), 0) < connect.Length()) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+	/* Copy the bytes of the request, as the buffer of the conversion
+	 * does not stay valid while the cancel callback runs.
+	 */
+	const char	*requestBytes  = connect.ConvertTo("UTF-8");
+	Int		 requestLength = strlen(requestBytes);
+	UnsignedByte	*request       = new UnsignedByte [requestLength];
+
+	memcpy(request, requestBytes, requestLength);
+
+	Bool	 sent = Socket::SendAll(this, stream, request, requestLength);
+
+	delete [] request;
+
+	if (!sent) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
 	/* Receive answer.
 	 */
 	String	 answer;
 	char	 c[2] = { 0, 0 };
+	Int	 received = 0;
 
 	while (!(answer.EndsWith("\n\n") || answer.EndsWith("\r\n\r\n")))
 	{
-		if (recv(stream, c, 1, 0) <= 0) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+		if (received++ >= 16384 || !Socket::ReceiveAll(this, stream, (UnsignedByte *) c, 1)) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 
 		answer.Append(c);
 	}
 
-	/* Check if connect attempt was successful.
+	/* Check if connect attempt was successful. Any 2xx status means
+	 * that the connection is open.
 	 */
-	if (answer.SubString(9, 3) != "200") { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
+	Bool	 success = answer.StartsWith("HTTP/1.") && answer[7] >= '0' && answer[7] <= '9' && answer[8] == ' ' &&
+			   answer[9] == '2' && answer[10] >= '0' && answer[10] <= '9' && answer[11] >= '0' && answer[11] <= '9' &&
+			   (answer[12] == ' ' || answer[12] == '\r' || answer[12] == '\n');
+
+	if (!success) { Close(); lastError = IO_ERROR_UNEXPECTED; return; }
 }
 
 S::IO::DriverHTTPS::~DriverHTTPS()
 {
 	Close();
+
+	Socket::RemoveCancel(this);
 }
 
 S::Int S::IO::DriverHTTPS::ReadData(UnsignedByte *data, Int dataSize)
 {
-	if (dataSize <= 0) return 0;
-
-	int	 bytes = recv(stream, (char *) data, dataSize, 0);
-
-	if (bytes <= 0) return -1;
-	else		return bytes;
+	return Socket::Read(this, stream, data, dataSize);
 }
 
 S::Int S::IO::DriverHTTPS::WriteData(const UnsignedByte *data, Int dataSize)
 {
-	if (dataSize <= 0) return 0;
-
-	return send(stream, (const char *) data, dataSize, 0);
+	return Socket::Write(this, stream, data, dataSize);
 }
 
 S::Bool S::IO::DriverHTTPS::Close()
 {
-#if defined __WIN32__
-	if (!closeStream || closesocket(stream) != 0) return False;
-#else
-	if (!closeStream || close(stream)	!= 0) return False;
-#endif
+	if (!closeStream || !Socket::Close(stream)) return False;
 
 	closeStream = False;
+
+	stream	    = Socket::Invalid;
 
 	return True;
 }

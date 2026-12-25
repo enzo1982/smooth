@@ -21,6 +21,7 @@ namespace smooth
 
 #include "../../definitions.h"
 #include "../driver.h"
+#include "../../templates/callbacks.h"
 
 namespace smooth
 {
@@ -31,8 +32,11 @@ namespace smooth
 			private:
 				unsigned int	 stream;
 				Bool		 closeStream;
+
+				Void		 Connect(const String &, Int, const String &, Int, Callback0<Bool> *);
 			public:
 						 DriverSOCKS4(const String &, Int, const String &, Int);
+						 DriverSOCKS4(const String &, Int, const String &, Int, Callback0<Bool> *);
 						~DriverSOCKS4();
 
 				Int		 ReadData(UnsignedByte *, Int);

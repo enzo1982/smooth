@@ -15,12 +15,13 @@ namespace smooth
 {
 	namespace IO
 	{
-		class DriverANSI;
+		class DriverHTTPS;
 	};
 };
 
 #include "../../definitions.h"
 #include "../driver.h"
+#include "../../templates/callbacks.h"
 
 namespace smooth
 {
@@ -31,8 +32,11 @@ namespace smooth
 			private:
 				unsigned int	 stream;
 				Bool		 closeStream;
+
+				Void		 Connect(const String &, Int, const String &, Int, const String &, const String &, Callback0<Bool> *);
 			public:
 						 DriverHTTPS(const String &, Int, const String &, Int, const String & = NIL, const String & = NIL);
+						 DriverHTTPS(const String &, Int, const String &, Int, const String &, const String &, Callback0<Bool> *);
 						~DriverHTTPS();
 
 				Int		 ReadData(UnsignedByte *, Int);

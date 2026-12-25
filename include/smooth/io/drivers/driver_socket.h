@@ -21,11 +21,21 @@ namespace smooth
 
 #include "../../definitions.h"
 #include "../driver.h"
+#include "../../templates/callbacks.h"
 
 namespace smooth
 {
 	namespace IO
 	{
+		/* If a driver for a network connection has a cancel callback,
+		 * it checks the callback while it waits for the network, and
+		 * fails when the callback returns True. Once the callback
+		 * returned True, the driver stays canceled. The callback is
+		 * called often, at least every 100 ms while the driver waits,
+		 * so it must return fast. It can be called on two threads at
+		 * once if one thread reads and another writes, and it must not
+		 * throw. It must stay valid for the lifetime of the driver.
+		 */
 		class SMOOTHAPI DriverSocket : public Driver
 		{
 			private:
@@ -34,8 +44,11 @@ namespace smooth
 
 				UnsignedLong	 mode;
 				Int		 timeout;
+
+				Void		 Connect(const String &, Int, Callback0<Bool> *);
 			public:
 						 DriverSocket(const String &, Int);
+						 DriverSocket(const String &, Int, Callback0<Bool> *);
 						 DriverSocket(unsigned int);
 						~DriverSocket();
 
